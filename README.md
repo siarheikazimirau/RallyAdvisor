@@ -19,7 +19,7 @@ Two modes:
 
 <p align="center">
   <a href="https://apps.apple.com/app/rallyadvisor/id6841879783"><img src="docs/assets/readme-features/appstore-en.svg" alt="Download on the App Store" height="40"></a>
-  <a href="https://play.google.com/store/apps/details?id=com.kazimirau.rallyadvisor"><img src="docs/assets/readme-features/googleplay-en.svg" alt="Get it on Google Play" height="40"></a>
+  <a href="https://play.google.com/apps/testing/com.kazimirau.rallyadvisor"><img src="docs/assets/readme-features/googleplay-en.svg" alt="Get it on Google Play" height="40"></a>
 </p>
 
 ## Features
