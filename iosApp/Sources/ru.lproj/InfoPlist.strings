@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "RallyAdvisor";
+"NSMotionUsageDescription" = "RallyAdvisor использует датчики движения, чтобы измерять угол поворота руля в режиме Recce.";
+"NSLocationWhenInUseUsageDescription" = "RallyAdvisor использует ваше местоположение, чтобы считать расстояние и показывать скорость в режиме Liaison, в том числе при заблокированном экране.";
+"OdometerPrecise" = "Точное местоположение нужно, чтобы правильно считать расстояние.";

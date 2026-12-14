@@ -1,0 +1,45 @@
+.gradle/
+build/
+*.iml
+.idea/
+local.properties
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+.superpowers/
+
+# Local AI tooling (never push)
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# iOS
+iosApp/iosApp.xcodeproj/
+iosApp/local.xcconfig
+iosApp/build/
+iosApp/Info.plist
+iosApp/build-device/
+iosApp/build-release/
+iosApp/archive/
+
+# Stray files created because the tool shell uses this folder as HOME
+.android/
+.cache/
+.cargo/
+.npm/
+.rustup/
+.hyperframes/
+.emulator_console_auth_token
+Documents/
+Library/
+.profile
+.tcshrc
+.zshenv
+
+# Local tool temp folder
+unsloth-tmp/
+
+# Symlink to ../RallyAdvisor-tmp (temporary files, outside libraries, emulator data)
+/tmp

@@ -1,0 +1,7 @@
+<resources>
+    <string name="notification_channel">Подсчёт расстояния</string>
+    <string name="notification_title">Режим Liaison</string>
+    <string name="notification_text">Подсчёт расстояния включён</string>
+    <string name="notification_stop">Остановить</string>
+    <string name="migrated_scale_name">Своя</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="notification_channel">Distance tracking</string>
+    <string name="notification_title">Liaison Mode</string>
+    <string name="notification_text">Distance tracking is on</string>
+    <string name="notification_stop">Stop</string>
+    <string name="migrated_scale_name">Custom</string>
+</resources>

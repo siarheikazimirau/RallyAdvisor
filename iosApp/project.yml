@@ -1,0 +1,51 @@
+name: iosApp
+options:
+  bundleIdPrefix: com.kazimirau
+  deploymentTarget:
+    iOS: "16.0"
+configFiles:
+  Debug: local.xcconfig
+  Release: local.xcconfig
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.kazimirau.rallyadvisor
+    PRODUCT_NAME: RallyAdvisor
+    MARKETING_VERSION: 0.6.1
+    CURRENT_PROJECT_VERSION: 1
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_VERSION: "5.0"
+    FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+    OTHER_LDFLAGS: "$(inherited) -framework shared"
+targets:
+  iosApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    preBuildScripts:
+      - name: Build the shared framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: RallyAdvisor
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ru]
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        ITSAppUsesNonExemptEncryption: false
+        UIRequiresFullScreen: true
+        CADisableMinimumFrameDurationOnPhone: true
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: RallyAdvisor uses your location to count distance and show speed in Liaison mode, also while the screen is locked.
+        NSLocationTemporaryUsageDescriptionDictionary:
+          OdometerPrecise: Precise location is needed to count distance correctly.
+        NSMotionUsageDescription: RallyAdvisor reads the motion sensors to measure the steering-wheel angle in Recce mode.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

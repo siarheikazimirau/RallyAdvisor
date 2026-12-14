@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "RallyAdvisor";
+"NSMotionUsageDescription" = "RallyAdvisor reads the motion sensors to measure the steering-wheel angle in Recce mode.";
+"NSLocationWhenInUseUsageDescription" = "RallyAdvisor uses your location to count distance and show speed in Liaison mode, also while the screen is locked.";
+"OdometerPrecise" = "Precise location is needed to count distance correctly.";

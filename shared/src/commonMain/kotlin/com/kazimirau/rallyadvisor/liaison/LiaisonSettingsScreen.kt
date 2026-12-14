@@ -1,0 +1,71 @@
+package com.kazimirau.rallyadvisor.liaison
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kazimirau.rallyadvisor.app.LocalRallyFonts
+import com.kazimirau.rallyadvisor.app.PrivacyPolicyLink
+import com.kazimirau.rallyadvisor.app.RallyColors
+import com.kazimirau.rallyadvisor.resources.*
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun LiaisonSettingsScreen(
+    keepScreenOn: Boolean,
+    onKeepScreenOn: (Boolean) -> Unit,
+    volumeKeyResets: Boolean,
+    onVolumeKeyResets: (Boolean) -> Unit,
+    useMiles: Boolean,
+    onUseMiles: (Boolean) -> Unit,
+    version: String,
+    onBack: () -> Unit,
+    volumeKeysAvailable: Boolean = true,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier.fillMaxSize().background(RallyColors.background).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        NumberText(stringResource(Res.string.liaison_settings_title), 28.sp)
+        SwitchRow(stringResource(Res.string.liaison_keep_screen_on), keepScreenOn, onKeepScreenOn)
+        if (volumeKeysAvailable) SwitchRow(stringResource(Res.string.liaison_volume_reset), volumeKeyResets, onVolumeKeyResets)
+        SwitchRow(stringResource(Res.string.liaison_use_miles), useMiles, onUseMiles)
+        Caption(stringResource(Res.string.liaison_version, version))
+        PrivacyPolicyLink()
+        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.liaison_back).uppercase())
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            label,
+            Modifier.weight(1f),
+            color = RallyColors.text,
+            fontSize = 18.sp,
+            fontFamily = LocalRallyFonts.current.caption,
+        )
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
