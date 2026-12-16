@@ -148,7 +148,6 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        val version = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         setContent {
             AppRoot(
                 navigator = navigator,
@@ -156,7 +155,7 @@ class MainActivity : ComponentActivity() {
                 liaison = app.liaisonModel,
                 wallClock = AndroidWallClock,
                 monotonic = MonotonicClock,
-                appVersion = version,
+                appVersion = BuildConfig.VERSION_NAME,
                 onStartGps = controller::userStart,
                 onStopGps = controller::userStop,
                 onCloseApp = ::closeApp,

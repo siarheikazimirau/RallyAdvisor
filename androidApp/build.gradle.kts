@@ -1,8 +1,15 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.composeCompiler)
 }
+
+// One version for both platforms, kept in iosApp/Version.xcconfig (KEY = value lines).
+val appVersion = rootProject.file("iosApp/Version.xcconfig").readLines()
+    .filter { "=" in it && !it.trimStart().startsWith("//") }
+    .associate { it.substringBefore("=").trim() to it.substringAfter("=").trim() }
 
 android {
     namespace = "com.kazimirau.rallyadvisor.android"
@@ -12,8 +19,8 @@ android {
         applicationId = "com.kazimirau.rallyadvisor"
         minSdk = 24
         targetSdk = 36
-        versionCode = 23
-        versionName = "0.6.1"
+        versionCode = appVersion.getValue("CURRENT_PROJECT_VERSION").toInt()
+        versionName = appVersion.getValue("MARKETING_VERSION")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -53,10 +60,13 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+}
 
-    kotlinOptions {
-        jvmTarget = "17"
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

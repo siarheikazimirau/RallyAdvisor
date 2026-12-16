@@ -1,0 +1,7 @@
+// The app version for both platforms: Xcode reads it as build settings, androidApp/build.gradle.kts parses it.
+// MARKETING_VERSION = versionName, CURRENT_PROJECT_VERSION = versionCode. Raise CURRENT_PROJECT_VERSION for every upload.
+MARKETING_VERSION = 0.6.1
+CURRENT_PROJECT_VERSION = 23
+
+// Untracked, per developer: DEVELOPMENT_TEAM = <team id>.
+#include? "local.xcconfig"
