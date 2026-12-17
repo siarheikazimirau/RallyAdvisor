@@ -110,7 +110,7 @@ Platform-free logic lives in `shared/commonMain`; Android-only code (sensors, Sh
 
 ## Build and test
 
-Needs JDK 17 and the Android SDK (`sdk.dir` in `local.properties`, which is git-ignored). Dependency versions are pinned in `gradle/libs.versions.toml`.
+Needs JDK 17 and the Android SDK (`sdk.dir` in `local.properties`, which is git-ignored). Dependency versions are pinned in `gradle/libs.versions.toml`. The app version for both platforms is in `iosApp/Version.xcconfig`; changes per release are in [CHANGELOG.md](CHANGELOG.md).
 
 ```
 ./gradlew :shared:testDebugUnitTest      # unit tests
