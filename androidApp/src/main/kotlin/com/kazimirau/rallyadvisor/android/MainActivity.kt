@@ -18,7 +18,6 @@ import com.kazimirau.rallyadvisor.app.volumeKeyResetsOdometer
 import com.kazimirau.rallyadvisor.app.volumeKeysSetStraight
 import com.kazimirau.rallyadvisor.recce.MonotonicClock
 import com.kazimirau.rallyadvisor.recce.RecceViewModel
-import com.kazimirau.rallyadvisor.recce.ZeroReference
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.collectLatest
@@ -26,8 +25,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private val app by lazy { application as RallyAdvisorApp }
+    private val recce: RecceViewModel get() = app.recce
     private lateinit var controller: LiaisonController
-    private lateinit var recce: RecceViewModel
 
     /** True while either Recce settings screen (the Recce settings or the grade settings) is showing; the volume keys do nothing special there. */
     @Volatile
@@ -39,13 +39,13 @@ class MainActivity : ComponentActivity() {
 
     private fun volumeKeyActsAsResetOdometer(keyCode: Int): Boolean =
         (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) &&
-            (application as RallyAdvisorApp).navigator.let {
+            app.navigator.let {
                 it.screen.value.volumeKeyResetsOdometer(liaisonSettingsOpen) && it.volumeKeyResets.value
             }
 
     private fun volumeKeyActsAsSetStraight(keyCode: Int): Boolean =
         (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) &&
-            (application as RallyAdvisorApp).navigator.screen.value.volumeKeysSetStraight(recceSettingsOpen) &&
+            app.navigator.screen.value.volumeKeysSetStraight(recceSettingsOpen) &&
             recce.settings.value.volumeKeysSetStraight
 
     /**
@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
         }
         if (volumeKeyActsAsResetOdometer(keyCode)) {
             // One press, not a held key. With an editor open tapReset() does nothing, but the key is still taken.
-            if (event.repeatCount == 0) (application as RallyAdvisorApp).liaisonModel.tapReset()
+            if (event.repeatCount == 0) app.liaisonModel.tapReset()
             return true
         }
         return super.onKeyDown(keyCode, event)
@@ -70,7 +70,6 @@ class MainActivity : ComponentActivity() {
 
     /** Close app: stop the location service (not a remembered user Stop), save the distance, remove the task. */
     private fun closeApp() {
-        val app = application as RallyAdvisorApp
         app.navigator.exitRequested()   // the next launch is a cold one, even if the process stays alive
         controller.stop()
         // LiaisonService.onDestroy flushes too; this explicit flush is deliberate (the service may not be running).
@@ -81,26 +80,15 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         // The user may not come back soon: write the unsaved distance now.
-        (application as RallyAdvisorApp).liaisonModel.flush()
+        app.liaisonModel.flush()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val app = application as RallyAdvisorApp
         val navigator = app.navigator
         controller = LiaisonController(this, app.liaisonModel)
         // The process may outlive the activity: a fresh launch re-evaluates the start screen, a recreation does not.
         if (savedInstanceState == null) navigator.onLaunch()
-
-        recce = RecceViewModel(
-            source = AndroidOrientationSource(applicationContext),
-            zero = ZeroReference(SharedPrefsZeroStorage(applicationContext)),
-            configStorage = SharedPrefsGradeConfigStorage(applicationContext),
-            libraryStorage = SharedPrefsScaleLibraryStorage(applicationContext),
-            settingsStorage = SharedPrefsRecceSettingsStorage(applicationContext),
-            migratedScaleName = getString(R.string.migrated_scale_name),
-            clock = MonotonicClock,
-        )
 
         // Recce stays upright on the wheel; every other screen follows the phone. No repeatOnLifecycle: also requested at creation.
         lifecycleScope.launch {

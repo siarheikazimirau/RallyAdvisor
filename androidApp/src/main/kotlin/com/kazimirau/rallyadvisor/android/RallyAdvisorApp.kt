@@ -5,8 +5,13 @@ import com.kazimirau.rallyadvisor.app.AppNavigator
 import com.kazimirau.rallyadvisor.liaison.DistanceTracker
 import com.kazimirau.rallyadvisor.liaison.LiaisonModel
 import com.kazimirau.rallyadvisor.recce.MonotonicClock
+import com.kazimirau.rallyadvisor.recce.RecceViewModel
+import com.kazimirau.rallyadvisor.recce.ZeroReference
 
-/** Owns the objects that must outlive the activity: the navigator and the Liaison model the GPS service feeds. */
+/**
+ * Owns the objects that must outlive the activity: the navigator, the Liaison model the GPS service feeds and the Recce
+ * view model (built here, like `IosApp.recce` on iOS, so an activity recreation keeps it).
+ */
 class RallyAdvisorApp : Application() {
     private val gpsPrefs by lazy { getSharedPreferences(GPS_PERMISSION_PREFS, MODE_PRIVATE) }
 
@@ -28,6 +33,18 @@ class RallyAdvisorApp : Application() {
             wallClock = AndroidWallClock,
             monotonic = MonotonicClock,
             tracker = DistanceTracker(),
+        )
+    }
+
+    val recce: RecceViewModel by lazy {
+        RecceViewModel(
+            source = AndroidOrientationSource(this),
+            zero = ZeroReference(SharedPrefsZeroStorage(this)),
+            configStorage = SharedPrefsGradeConfigStorage(this),
+            libraryStorage = SharedPrefsScaleLibraryStorage(this),
+            settingsStorage = SharedPrefsRecceSettingsStorage(this),
+            migratedScaleName = getString(R.string.migrated_scale_name),
+            clock = MonotonicClock,
         )
     }
 
