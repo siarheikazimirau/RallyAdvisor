@@ -2,6 +2,16 @@
 
 One version for Android and iOS. The version and build number live in `iosApp/Version.xcconfig`.
 
+## 0.6.3 (build 25) - 2026-12-17
+
+Accessibility and polish; no new features.
+
+- **Icons:** the text characters used as icons (mode arrows, settings gear, slot "three dots" menu, digit-editor arrows, the tick in menus) are now Lucide vector icons. The gear is announced as "Settings" / "Настройки".
+- **Touch targets:** the digit-editor arrows, the colour dots of the slot menu, the info button and the preview header are at least 48 dp (the slot menu is 312 dp wide, up from 274). Tappable rows are announced as buttons; the current slot type and colour are announced as selected.
+- **Notification:** the Liaison tracking notification has its own status-bar icon (a map pin) instead of a system drawable.
+- **Tests:** screenshot tests (Roborazzi + Robolectric) for Liaison in portrait, Russian, landscape, the landscape digit editor and the grade scale screen; 437 JVM unit tests now.
+- **Docs:** README notes that Google Play is in closed testing.
+
 ## 0.6.2 (build 24) - 2026-12-17
 
 Maintenance release, no new features.
