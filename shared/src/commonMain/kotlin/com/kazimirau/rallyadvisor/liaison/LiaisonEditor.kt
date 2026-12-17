@@ -11,15 +11,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -28,6 +32,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kazimirau.rallyadvisor.app.ChevronDownVector
+import com.kazimirau.rallyadvisor.app.ChevronUpVector
 import com.kazimirau.rallyadvisor.app.LocalRallyFonts
 import com.kazimirau.rallyadvisor.app.RallyColors
 import com.kazimirau.rallyadvisor.resources.*
@@ -76,11 +82,11 @@ internal fun NumberText(
 }
 
 @Composable
-private fun Arrow(glyph: String, description: String, onClick: () -> Unit) {
+private fun Arrow(icon: ImageVector, description: String, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(40.dp).clickable(onClick = onClick).semantics { contentDescription = description },
+        Modifier.fillMaxWidth().height(48.dp).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
-    ) { Text(glyph, color = RallyColors.accent, fontSize = 20.sp) }
+    ) { Icon(icon, contentDescription = null, Modifier.size(28.dp), tint = RallyColors.accent) }
 }
 
 @Composable
@@ -108,9 +114,9 @@ internal fun DigitCells(
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         editor.digits.forEachIndexed { index, digit ->
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Arrow("▲", up) { onUp(index) }
+                Arrow(ChevronUpVector, up) { onUp(index) }
                 DigitBox(digit, digitColor)
-                Arrow("▼", down) { onDown(index) }
+                Arrow(ChevronDownVector, down) { onDown(index) }
             }
             separators[index]?.let { NumberText(it, 36.sp, RallyColors.caption) }
         }

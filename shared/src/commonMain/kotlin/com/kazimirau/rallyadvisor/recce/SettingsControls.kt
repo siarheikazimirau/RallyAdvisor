@@ -92,11 +92,11 @@ internal fun ErrorText(text: String) {
     Text(text, color = MaterialTheme.colorScheme.error, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp, bottom = 2.dp))
 }
 
-/** The small "i" icon; tapping it opens the explanation of the field next to it. */
+/** The small "i" icon (18 dp drawn, 48 dp touch target); tapping it opens the explanation of the field next to it. */
 @Composable
 internal fun InfoButton(onClick: () -> Unit) {
     val description = stringResource(Res.string.settings_info)
-    Box(Modifier.size(36.dp).clickable(onClick = onClick).semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
+    Box(Modifier.size(48.dp).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
         InfoIcon(GradeUi.secondary)
     }
 }

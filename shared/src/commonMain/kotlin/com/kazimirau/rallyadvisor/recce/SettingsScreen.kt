@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -281,7 +282,7 @@ fun SettingsScreen(
                 val resetColor = if (canReset) GradeUi.text else GradeUi.border
                 Row(
                     Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
-                        .clickable(enabled = canReset) { if (draft != saved) confirmReset = true else resetToPreset() }
+                        .clickable(enabled = canReset, role = Role.Button) { if (draft != saved) confirmReset = true else resetToPreset() }
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
