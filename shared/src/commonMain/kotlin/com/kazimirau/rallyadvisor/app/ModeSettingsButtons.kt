@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -18,14 +19,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kazimirau.rallyadvisor.resources.Res
+import com.kazimirau.rallyadvisor.resources.top_bar_settings
+import org.jetbrains.compose.resources.stringResource
 
 /** Content padding of the top-bar buttons (the Material default is 24 dp each side). */
 internal val TopBarPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
+/** Size of the icons in the top-bar buttons. */
+private val TopBarIcon = 20.dp
+
 /**
  * The Mode button and the settings gear, as shown in the top bar of both Liaison and Recce so the two look the same.
- * With [compactSwitch] the Mode button shows only "⇄" and keeps [modeLabel] as its content description.
+ * With [compactSwitch] the Mode button shows only the arrows icon and keeps [modeLabel] as its content description.
  * With [onOpenGrades] (Recce only) a "sliders" button sits between them; [gradesDescription] is its content description.
+ * Every button is a Material `OutlinedButton`, whose touch target is at least 48 dp even where it is drawn 40 dp high.
  */
 @Composable
 internal fun ModeSettingsButtons(
@@ -42,12 +50,14 @@ internal fun ModeSettingsButtons(
                 onClick = onSwitchMode,
                 modifier = Modifier.semantics { contentDescription = modeLabel },
                 contentPadding = TopBarPadding,
-            ) { Text("⇄", maxLines = 1, softWrap = false) }
+            ) { Icon(ArrowLeftRightVector, contentDescription = null, Modifier.size(TopBarIcon)) }
         } else {
             // Tight padding and a smaller text keep all three Liaison top-bar controls on one line at 360 dp in Russian.
             OutlinedButton(onClick = onSwitchMode, contentPadding = TopBarPadding) {
+                Icon(ArrowLeftRightVector, contentDescription = null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
                 Text(
-                    "⇄  " + modeLabel.uppercase(),
+                    modeLabel.uppercase(),
                     fontSize = 13.sp,
                     maxLines = 1,
                     softWrap = false,
@@ -63,7 +73,9 @@ internal fun ModeSettingsButtons(
             ) { SlidersIcon() }
         }
         Spacer(Modifier.width(6.dp))
-        OutlinedButton(onClick = onOpenSettings, contentPadding = TopBarPadding) { Text("⚙") }
+        OutlinedButton(onClick = onOpenSettings, contentPadding = TopBarPadding) {
+            Icon(SettingsVector, contentDescription = stringResource(Res.string.top_bar_settings), Modifier.size(TopBarIcon))
+        }
     }
 }
 

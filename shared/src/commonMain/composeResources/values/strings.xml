@@ -121,5 +121,6 @@
     <string name="recce_grade_settings">Grade scale</string>
     <string name="settings_new_scale">New scale</string>
     <string name="settings_new_scale_hint">It starts with the numbers of the “1 to 6” scale.</string>
+    <string name="top_bar_settings">Settings</string>
     <string name="migrated_scale_name">Custom</string>
 </resources>

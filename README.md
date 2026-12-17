@@ -22,6 +22,8 @@ Two modes:
   <a href="https://play.google.com/apps/testing/com.kazimirau.rallyadvisor"><img src="docs/assets/readme-features/googleplay-en.svg" alt="Get it on Google Play" height="40"></a>
 </p>
 
+<p align="center"><sub>Google Play: closed testing. The link opens the opt-in page for testers.</sub></p>
+
 ## Features
 
 <table>
@@ -95,8 +97,6 @@ Both layouts are built for a quick glance from the seats.
 </tr>
 </table>
 
-## 
-
 ## Layout
 
 | Folder | What is in it |
@@ -104,7 +104,7 @@ Both layouts are built for a quick glance from the seats.
 | `shared/` | Kotlin Multiplatform module: logic and Compose UI in `commonMain` (`app/`, `liaison/`, `recce/`), English and Russian strings and fonts in `composeResources`, unit tests, iOS targets |
 | `androidApp/` | Android host: `MainActivity`, sensors, storage, location service, resources, instrumented tests |
 | `iosApp/` | iOS host: Swift entry point, assets, `project.yml` (the Xcode project is generated from it) |
-| `third_party/` | Licence of the bundled font (Roboto Condensed, SIL OFL 1.1) |
+| `third_party/` | Licences of the bundled font (Roboto Condensed, SIL OFL 1.1) and of the Lucide icons (ISC) |
 
 Platform-free logic lives in `shared/commonMain`; Android-only code (sensors, SharedPreferences, services) lives in `androidApp`.
 
@@ -113,7 +113,9 @@ Platform-free logic lives in `shared/commonMain`; Android-only code (sensors, Sh
 Needs JDK 17 and the Android SDK (`sdk.dir` in `local.properties`, which is git-ignored). Dependency versions are pinned in `gradle/libs.versions.toml`. The app version for both platforms is in `iosApp/Version.xcconfig`; changes per release are in [CHANGELOG.md](CHANGELOG.md).
 
 ```
-./gradlew :shared:testDebugUnitTest      # unit tests
+./gradlew :shared:testDebugUnitTest      # unit tests (also renders the screenshot-test screens)
+./gradlew :shared:verifyRoborazziDebug   # screenshot tests: compare with the PNGs in shared/screenshots/
+./gradlew :shared:recordRoborazziDebug   # after an intended UI change: write new reference PNGs, review, commit
 ./gradlew :androidApp:assembleDebug      # debug APK
 ./gradlew :androidApp:installDebug       # install on a connected device
 ```

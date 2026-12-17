@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,10 +23,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kazimirau.rallyadvisor.app.CheckVector
+import com.kazimirau.rallyadvisor.app.EllipsisVerticalVector
 import com.kazimirau.rallyadvisor.app.RallyColors
 import com.kazimirau.rallyadvisor.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -89,7 +94,7 @@ internal fun SlotBox(
     }
 }
 
-/** The "⋮" button (a 48 dp target) and its menu of the three types; the current one is ticked. */
+/** The ellipsis button (a 48 dp target) and its menu of the three types; the current one is ticked. */
 @Composable
 private fun SlotMenu(
     slots: SlotLayout,
@@ -103,15 +108,19 @@ private fun SlotMenu(
     val description = stringResource(Res.string.liaison_slot_menu)
     Box(modifier) {
         Box(
-            Modifier.size(48.dp).clickable { open = true }.semantics { contentDescription = description },
+            Modifier.size(48.dp).clickable(role = Role.Button) { open = true }.semantics { contentDescription = description },
             contentAlignment = Alignment.Center,
         ) {
-            Text("⋮", color = RallyColors.caption, fontSize = 24.sp)
+            Icon(EllipsisVerticalVector, contentDescription = null, Modifier.size(24.dp), tint = RallyColors.caption)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             SlotType.entries.forEach { type ->
+                val current = type == slots.slots[index]
                 DropdownMenuItem(
-                    text = { Text((if (type == slots.slots[index]) "✓ " else "    ") + type.label()) },
+                    text = { Text(type.label()) },
+                    // The tick is drawn only; screen readers get the "selected" state instead.
+                    leadingIcon = { if (current) Icon(CheckVector, contentDescription = null, Modifier.size(20.dp)) else Box(Modifier.size(20.dp)) },
+                    modifier = Modifier.semantics { selected = current },
                     onClick = {
                         open = false
                         onChoose(index, type)
@@ -154,7 +163,7 @@ private fun SlotDigits.label(): String = stringResource(
     },
 )
 
-/** A titled row of colour dots (40 dp targets, 28 dp circles); the selected one has a ring. A pick leaves the menu open. */
+/** A titled row of colour dots (48 dp targets, 28 dp circles); the selected one has a ring. A pick leaves the menu open. */
 @Composable
 private fun <T> ColorRow(
     title: String,
@@ -166,11 +175,13 @@ private fun <T> ColorRow(
 ) {
     Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
         Caption(title)
-        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row {
             options.forEach { option ->
                 val description = name(option)
+                val isSelected = option == selected
                 Box(
-                    Modifier.size(40.dp).clickable { onPick(option) }.semantics { contentDescription = description },
+                    Modifier.size(48.dp).clickable(role = Role.Button) { onPick(option) }
+                        .semantics { contentDescription = description; this.selected = isSelected },
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(Modifier.size(28.dp).background(Color(argb(option)), CircleShape).border(1.dp, RallyColors.caption, CircleShape))

@@ -37,6 +37,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -230,7 +231,7 @@ private fun AddRowMenuButton(enabled: Boolean, onAddAbove: () -> Unit, onAddBelo
 @Composable
 internal fun PreviewCard(segments: List<PreviewSegment>?, open: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     SettingCard(RoundedCornerShape(16.dp), modifier, borderColor = GradeUi.previewBorder) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 32.dp).clickable(onClick = onToggle), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onToggle), verticalAlignment = Alignment.CenterVertically) {
             ChartSplineIcon(GradeUi.text)
             Spacer(Modifier.width(12.dp))
             Text(

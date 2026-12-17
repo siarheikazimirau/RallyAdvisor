@@ -121,5 +121,6 @@
     <string name="recce_grade_settings">Шкала оценок</string>
     <string name="settings_new_scale">Новая шкала</string>
     <string name="settings_new_scale_hint">Начинается с чисел шкалы «от 1 до 6».</string>
+    <string name="top_bar_settings">Настройки</string>
     <string name="migrated_scale_name">Своя</string>
 </resources>
