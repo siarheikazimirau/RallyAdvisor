@@ -13,7 +13,9 @@ enum class AppMode(val title: String) {
     Liaison("Liaison"),
 }
 
-/** Small app-wide settings. A value that was never saved loads as `true` (and the last mode as null), except [loadUseMiles], which loads as `false`. */
+/**
+ * Small app-wide settings. A value that was never saved loads as `true` (and the last mode as null), except [loadUseMiles] and
+ * [loadPreviousTrackResets], which load as `false`. */
 interface AppSettingsStorage {
     fun loadLastMode(): AppMode?
     fun saveLastMode(mode: AppMode)
@@ -23,6 +25,8 @@ interface AppSettingsStorage {
     fun saveKeepScreenOn(on: Boolean)
     fun loadVolumeKeyResets(): Boolean
     fun saveVolumeKeyResets(on: Boolean)
+    fun loadPreviousTrackResets(): Boolean
+    fun savePreviousTrackResets(on: Boolean)
     fun loadUseMiles(): Boolean
     fun saveUseMiles(on: Boolean)
     fun loadSlotLayout(): SlotLayout
@@ -63,6 +67,7 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     private val _launchInLastMode = MutableStateFlow(storage.loadLaunchInLastMode())
     private val _keepScreenOn = MutableStateFlow(storage.loadKeepScreenOn())
     private val _volumeKeyResets = MutableStateFlow(storage.loadVolumeKeyResets())
+    private val _previousTrackResets = MutableStateFlow(storage.loadPreviousTrackResets())
     private val _useMiles = MutableStateFlow(storage.loadUseMiles())
     private val _slotLayout = MutableStateFlow(storage.loadSlotLayout())
     private val _slotStyles = MutableStateFlow(storage.loadSlotStyles())
@@ -72,6 +77,8 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     val launchInLastMode: StateFlow<Boolean> = _launchInLastMode.asStateFlow()
     val keepScreenOn: StateFlow<Boolean> = _keepScreenOn.asStateFlow()
     val volumeKeyResets: StateFlow<Boolean> = _volumeKeyResets.asStateFlow()
+    /** "Previous track" from a headset or a remote resets Odometer 1 while tracking runs (Android only). */
+    val previousTrackResets: StateFlow<Boolean> = _previousTrackResets.asStateFlow()
     val useMiles: StateFlow<Boolean> = _useMiles.asStateFlow()
     val slotLayout: StateFlow<SlotLayout> = _slotLayout.asStateFlow()
     val slotStyles: StateFlow<SlotStyles> = _slotStyles.asStateFlow()
@@ -105,6 +112,7 @@ class AppNavigator(private val storage: AppSettingsStorage) {
         _launchInLastMode.value = storage.loadLaunchInLastMode()
         _keepScreenOn.value = storage.loadKeepScreenOn()
         _volumeKeyResets.value = storage.loadVolumeKeyResets()
+        _previousTrackResets.value = storage.loadPreviousTrackResets()
         _useMiles.value = storage.loadUseMiles()
         _slotLayout.value = storage.loadSlotLayout()
         _slotStyles.value = storage.loadSlotStyles()
@@ -153,6 +161,11 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     fun setVolumeKeyResets(on: Boolean) {
         storage.saveVolumeKeyResets(on)
         _volumeKeyResets.value = on
+    }
+
+    fun setPreviousTrackResets(on: Boolean) {
+        storage.savePreviousTrackResets(on)
+        _previousTrackResets.value = on
     }
 
     fun setUseMiles(on: Boolean) {
