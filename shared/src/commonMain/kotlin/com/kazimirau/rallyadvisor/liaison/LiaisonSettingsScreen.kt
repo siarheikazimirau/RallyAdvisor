@@ -32,11 +32,14 @@ fun LiaisonSettingsScreen(
     onKeepScreenOn: (Boolean) -> Unit,
     volumeKeyResets: Boolean,
     onVolumeKeyResets: (Boolean) -> Unit,
+    bleButtonResets: Boolean,
+    onBleButtonResets: (Boolean) -> Unit,
     useMiles: Boolean,
     onUseMiles: (Boolean) -> Unit,
     version: String,
     onBack: () -> Unit,
     volumeKeysAvailable: Boolean = true,
+    bleButtonStatus: BleButtonStatus? = null,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -47,6 +50,21 @@ fun LiaisonSettingsScreen(
         NumberText(stringResource(Res.string.liaison_settings_title), 28.sp)
         SwitchRow(stringResource(Res.string.liaison_keep_screen_on), keepScreenOn, onKeepScreenOn)
         if (volumeKeysAvailable) SwitchRow(stringResource(Res.string.liaison_volume_reset), volumeKeyResets, onVolumeKeyResets)
+        if (bleButtonStatus != null) {
+            SwitchRow(
+                stringResource(Res.string.liaison_ble_button_reset), bleButtonResets, onBleButtonResets,
+                hint = stringResource(
+                    if (!bleButtonResets) Res.string.liaison_ble_button_hint
+                    else when (bleButtonStatus) {
+                        BleButtonStatus.Off -> Res.string.liaison_ble_button_waits
+                        BleButtonStatus.NoPermission -> Res.string.liaison_ble_button_no_permission
+                        BleButtonStatus.BluetoothOff -> Res.string.liaison_ble_button_bluetooth_off
+                        BleButtonStatus.Searching -> Res.string.liaison_ble_button_searching
+                        BleButtonStatus.Connected -> Res.string.liaison_ble_button_connected
+                    },
+                ),
+            )
+        }
         SwitchRow(stringResource(Res.string.liaison_use_miles), useMiles, onUseMiles)
         Caption(stringResource(Res.string.liaison_version, version))
         PrivacyPolicyLink()
@@ -57,15 +75,14 @@ fun LiaisonSettingsScreen(
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit, hint: String? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            label,
-            Modifier.weight(1f),
-            color = RallyColors.text,
-            fontSize = 18.sp,
-            fontFamily = LocalRallyFonts.current.caption,
-        )
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(label, color = RallyColors.text, fontSize = 18.sp, fontFamily = LocalRallyFonts.current.caption)
+            if (hint != null) {
+                Text(hint, color = RallyColors.caption, fontSize = 13.sp, lineHeight = 18.sp, fontFamily = LocalRallyFonts.current.caption)
+            }
+        }
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }

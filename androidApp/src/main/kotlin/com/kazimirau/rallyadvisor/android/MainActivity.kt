@@ -7,6 +7,7 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -16,6 +17,7 @@ import com.kazimirau.rallyadvisor.app.activeMode
 import com.kazimirau.rallyadvisor.app.requiresPortrait
 import com.kazimirau.rallyadvisor.app.volumeKeyResetsOdometer
 import com.kazimirau.rallyadvisor.app.volumeKeysSetStraight
+import com.kazimirau.rallyadvisor.liaison.BleButtonStatus
 import com.kazimirau.rallyadvisor.recce.MonotonicClock
 import com.kazimirau.rallyadvisor.recce.RecceViewModel
 import kotlinx.coroutines.flow.combine
@@ -28,6 +30,9 @@ class MainActivity : ComponentActivity() {
     private val app by lazy { application as RallyAdvisorApp }
     private val recce: RecceViewModel get() = app.recce
     private lateinit var controller: LiaisonController
+
+    private val askForBluetooth =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { app.bleButton.reconnect() }
 
     /** True while either Recce settings screen (the Recce settings or the grade settings) is showing; the volume keys do nothing special there. */
     @Volatile
@@ -77,6 +82,12 @@ class MainActivity : ComponentActivity() {
         finishAndRemoveTask()
     }
 
+    override fun onStart() {
+        super.onStart()
+        // Back from the phone's settings, where the permission may have been given.
+        if (app.bleButton.status.value == BleButtonStatus.NoPermission && app.bleButton.allowed()) app.bleButton.reconnect()
+    }
+
     override fun onStop() {
         super.onStop()
         // The user may not come back soon: write the unsaved distance now.
@@ -120,6 +131,13 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        // Turning the Bluetooth button on asks for its permission; turning it off forgets the button.
+        lifecycleScope.launch {
+            navigator.bleButtonResets.collect { on ->
+                if (!on) app.bleButton.forget() else if (!app.bleButton.allowed()) askForBluetooth.launch(BleButton.PERMISSIONS)
+            }
+        }
+
         // The screen stays on in Recce always, and in Liaison when the setting is on.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -150,6 +168,7 @@ class MainActivity : ComponentActivity() {
                 backHandler = { enabled, onBack -> BackHandler(enabled = enabled, onBack = onBack) },
                 onRecceSettingsOpenChange = { recceSettingsOpen = it },
                 onLiaisonSettingsOpenChange = { liaisonSettingsOpen = it },
+                bleButtonStatus = app.bleButton.status,
             )
         }
     }

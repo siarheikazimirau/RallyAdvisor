@@ -34,6 +34,12 @@ class SharedPrefsAppSettingsStorage(context: Context, prefsName: String = DEFAUL
         prefs.edit().putBoolean(KEY_VOLUME_RESETS, on).apply()
     }
 
+    override fun loadBleButtonResets(): Boolean = prefs.all[KEY_BLE_BUTTON_RESETS] as? Boolean ?: false
+
+    override fun saveBleButtonResets(on: Boolean) {
+        prefs.edit().putBoolean(KEY_BLE_BUTTON_RESETS, on).apply()
+    }
+
     override fun loadUseMiles(): Boolean = prefs.all[KEY_USE_MILES] as? Boolean ?: false
 
     override fun saveUseMiles(on: Boolean) {
@@ -58,6 +64,7 @@ class SharedPrefsAppSettingsStorage(context: Context, prefsName: String = DEFAUL
         private const val KEY_LAUNCH_LAST = "launch_in_last_mode"
         private const val KEY_KEEP_ON = "keep_screen_on"
         private const val KEY_VOLUME_RESETS = "volume_key_resets"
+        private const val KEY_BLE_BUTTON_RESETS = "ble_button_resets"
         private const val KEY_USE_MILES = "use_miles"
         private const val KEY_SLOTS = "liaison_slots"
         private const val KEY_COLORS = "liaison_slot_colors"

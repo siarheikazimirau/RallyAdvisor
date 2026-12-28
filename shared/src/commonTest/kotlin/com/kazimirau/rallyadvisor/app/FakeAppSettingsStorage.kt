@@ -8,6 +8,7 @@ class FakeAppSettingsStorage(
     var launchInLastMode: Boolean = true,
     var keepScreenOn: Boolean = true,
     var volumeKeyResets: Boolean = true,
+    var bleButtonResets: Boolean = false,
     var useMiles: Boolean = false,
     var slotLayout: SlotLayout = SlotLayout(),
     var slotStyles: SlotStyles = SlotStyles(),
@@ -20,6 +21,8 @@ class FakeAppSettingsStorage(
     override fun saveKeepScreenOn(on: Boolean) { keepScreenOn = on }
     override fun loadVolumeKeyResets() = volumeKeyResets
     override fun saveVolumeKeyResets(on: Boolean) { volumeKeyResets = on }
+    override fun loadBleButtonResets() = bleButtonResets
+    override fun saveBleButtonResets(on: Boolean) { bleButtonResets = on }
     override fun loadUseMiles() = useMiles
     override fun saveUseMiles(on: Boolean) { useMiles = on }
     override fun loadSlotLayout() = slotLayout

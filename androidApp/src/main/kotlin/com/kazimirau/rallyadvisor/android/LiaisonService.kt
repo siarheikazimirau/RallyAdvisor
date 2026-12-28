@@ -16,6 +16,9 @@ import android.os.IBinder
 import android.os.Looper
 import androidx.core.app.NotificationCompat
 import com.kazimirau.rallyadvisor.liaison.GpsFix
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * Keeps GPS fixes flowing into the shared [com.kazimirau.rallyadvisor.liaison.LiaisonModel] while the app is minimised.
@@ -24,6 +27,7 @@ import com.kazimirau.rallyadvisor.liaison.GpsFix
 class LiaisonService : Service() {
     private lateinit var locationManager: LocationManager
     private var receiving = false
+    private val scope = MainScope()
 
     private val model get() = (application as RallyAdvisorApp).liaisonModel
 
@@ -94,6 +98,8 @@ class LiaisonService : Service() {
         return try {
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, listener, Looper.getMainLooper())
             receiving = true
+            // The Bluetooth button works while tracking runs, if the rider turned it on.
+            scope.launch { (application as RallyAdvisorApp).run { navigator.bleButtonResets.collect(bleButton::hold) } }
             model.setPermission(true)
             model.setTracking(true)
             // The callbacks above fire only on a change, so read the setting once at the start.
@@ -108,6 +114,8 @@ class LiaisonService : Service() {
     }
 
     override fun onDestroy() {
+        scope.cancel()
+        (application as RallyAdvisorApp).bleButton.hold(false)
         // Stop delivery first, then write out the unsaved distance, then report "not tracking".
         if (receiving) locationManager.removeUpdates(listener)
         receiving = false
