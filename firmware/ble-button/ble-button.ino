@@ -46,6 +46,8 @@ void setup() {
   nrf_gpio_cfg_input(BUTTON, NRF_GPIO_PIN_PULLUP);
 
   Bluefruit.autoConnLed(false);
+  // Room for 6 unsent messages, so that quick presses are not dropped while the phone is slow to answer.
+  Bluefruit.configPrphConn(BLE_GATT_ATT_MTU_DEFAULT, BLE_GAP_EVENT_LENGTH_DEFAULT, 6, BLE_GATTC_WRITE_CMD_TX_QUEUE_SIZE_DEFAULT);
   Bluefruit.begin();
   Bluefruit.setTxPower(4);
   Bluefruit.setName("RA Button");
