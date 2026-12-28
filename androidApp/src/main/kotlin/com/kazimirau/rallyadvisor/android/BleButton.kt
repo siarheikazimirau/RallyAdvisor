@@ -240,7 +240,9 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
                     }
                     BleButtonProtocol.Event.Refused -> {
                         Log.i(TAG, "refused: the button has another owner")
-                        reconnect()
+                        drop()
+                        _status.value = searchStatus
+                        retry(SCAN_RETRY_MS)
                     }
                 }
             }
