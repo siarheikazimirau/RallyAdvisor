@@ -26,6 +26,7 @@ import android.os.ParcelUuid
 import android.util.Log
 import com.kazimirau.rallyadvisor.liaison.BleButtonProtocol
 import com.kazimirau.rallyadvisor.liaison.BleButtonStatus
+import java.security.SecureRandom
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,8 +36,9 @@ import kotlinx.coroutines.flow.asStateFlow
  * The link to a RallyAdvisor Bluetooth button (`firmware/ble-button`). The app talks to it directly, so a press arrives
  * with any app in front and the screen off, and music is not involved. It is not paired in the phone's settings.
  *
- * The first button found is remembered, so another rider's button is not picked up later; [forget] drops it. A press
- * made while there is no connection is lost on purpose: a reset that comes late would be wrong.
+ * The button belongs to one phone, see [BleButtonProtocol]. Until this phone has one, a free button is bound by pressing
+ * it; [forget] starts that again. A press made while there is no connection is lost on purpose: a reset that comes late
+ * would be wrong.
  *
  * Call it on the main thread. Every Bluetooth call is behind [allowed].
  */
@@ -50,6 +52,22 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
     private var held = false
     private var scan: ScanCallback? = null
     private var gatt: BluetoothGatt? = null
+
+    /** This phone's key. Made once and kept, also by [forget], so the phone can always come back to its own button. */
+    private val key: ByteArray by lazy {
+        val saved = prefs.all[KEY_KEY] as? String
+        saved?.chunked(2)?.mapNotNull { it.toIntOrNull(16)?.toByte() }?.toByteArray()?.takeIf { it.size == BleButtonProtocol.KEY_LENGTH }
+            ?: ByteArray(BleButtonProtocol.KEY_LENGTH).also { new ->
+                SecureRandom().nextBytes(new)
+                prefs.edit().putString(KEY_KEY, new.joinToString("") { "%02x".format(it) }).apply()
+            }
+    }
+
+    private var hasButton: Boolean
+        get() = prefs.all[KEY_HAS_BUTTON] as? Boolean ?: false
+        set(value) = prefs.edit().putBoolean(KEY_HAS_BUTTON, value).apply()
+
+    private val searchStatus get() = if (hasButton) BleButtonStatus.Searching else BleButtonStatus.Binding
     private val restart = Runnable { reconnect() }
 
     val status: StateFlow<BleButtonStatus> = _status.asStateFlow()
@@ -81,13 +99,13 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
             !held -> BleButtonStatus.Off
             !allowed() -> BleButtonStatus.NoPermission
             adapter?.isEnabled != true -> BleButtonStatus.BluetoothOff
-            else -> BleButtonStatus.Searching.also { search() }
+            else -> searchStatus.also { search() }
         }
     }
 
-    /** The next button found becomes the remembered one. */
+    /** The next free button that is pressed becomes the one of this phone. */
     fun forget() {
-        prefs.edit().remove(KEY_ADDRESS).apply()
+        hasButton = false
     }
 
     fun allowed(): Boolean = PERMISSIONS.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
@@ -113,8 +131,8 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
         val callback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 if (scan !== this) return
-                val known = prefs.getString(KEY_ADDRESS, null)
-                if (known != null && known != result.device.address) return
+                val advert = result.scanRecord?.getManufacturerSpecificData(BleButtonProtocol.COMPANY)
+                if (!BleButtonProtocol.isForMe(advert, key, binding = !hasButton)) return
                 scanner.stopScan(this)
                 scan = null
                 handler.removeCallbacks(restart)
@@ -149,7 +167,7 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
     private fun lost(device: BluetoothDevice) {
         handler.removeCallbacks(restart)
         gatt?.close()
-        _status.value = BleButtonStatus.Searching
+        _status.value = searchStatus
         connect(device, wait = true)
     }
 
@@ -164,7 +182,8 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
                 retry(CONNECT_TIMEOUT_MS)
                 g.discoverServices()
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
-                if (adapter?.isEnabled == true) lost(g.device) else reconnect()
+                // Waiting for this very button makes sense only once it is ours.
+                if (adapter?.isEnabled == true && hasButton) lost(g.device) else reconnect()
             }
         }
 
@@ -193,14 +212,38 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
                 retry(SCAN_RETRY_MS)
                 return@onMain
             }
-            handler.removeCallbacks(restart)
-            prefs.edit().putString(KEY_ADDRESS, g.device.address).apply()
-            _status.value = BleButtonStatus.Connected
-            Log.i(TAG, "connected")
+            // The button answers with Accepted or Refused.
+            val keyField = g.getService(UUID.fromString(BleButtonProtocol.SERVICE))?.getCharacteristic(UUID.fromString(BleButtonProtocol.KEY))
+            if (keyField == null) {
+                retry(SCAN_RETRY_MS)
+            } else if (Build.VERSION.SDK_INT >= 33) {
+                g.writeCharacteristic(keyField, key, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT)
+            } else {
+                @Suppress("DEPRECATION")
+                keyField.value = key
+                @Suppress("DEPRECATION")
+                g.writeCharacteristic(keyField)
+            }
         }
 
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
-            if (BleButtonProtocol.isPress(value)) onMain(g) { onPress() }
+            val event = BleButtonProtocol.event(value) ?: return
+            onMain(g) {
+                when (event) {
+                    BleButtonProtocol.Event.Down -> if (_status.value == BleButtonStatus.Connected) onPress()
+                    BleButtonProtocol.Event.Up -> Unit
+                    BleButtonProtocol.Event.Accepted -> {
+                        handler.removeCallbacks(restart)
+                        hasButton = true
+                        _status.value = BleButtonStatus.Connected
+                        Log.i(TAG, "connected")
+                    }
+                    BleButtonProtocol.Event.Refused -> {
+                        Log.i(TAG, "refused: the button has another owner")
+                        reconnect()
+                    }
+                }
+            }
         }
 
         // Android 12 and older call only this one.
@@ -218,7 +261,8 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
             else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
 
         private const val TAG = "BleButton"
-        private const val KEY_ADDRESS = "address"
+        private const val KEY_KEY = "key"
+        private const val KEY_HAS_BUTTON = "has_button"
         private const val CONNECT_TIMEOUT_MS = 15_000L
         private const val SCAN_RETRY_MS = 10_000L
         private const val SCAN_RENEW_MS = 10 * 60_000L

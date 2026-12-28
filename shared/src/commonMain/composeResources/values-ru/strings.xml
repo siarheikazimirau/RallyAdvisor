@@ -100,6 +100,7 @@
     <string name="liaison_ble_button_waits">Подключится, когда запущен GPS.</string>
     <string name="liaison_ble_button_no_permission">Разрешите RallyAdvisor «Устройства поблизости» в настройках телефона.</string>
     <string name="liaison_ble_button_bluetooth_off">Включите Bluetooth на телефоне.</string>
+    <string name="liaison_ble_button_binding">Нажмите кнопку, чтобы привязать её к этому телефону.</string>
     <string name="liaison_ble_button_searching">Ищу кнопку…</string>
     <string name="liaison_ble_button_connected">Кнопка подключена.</string>
     <string name="liaison_use_miles">Показывать мили</string>

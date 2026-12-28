@@ -100,6 +100,7 @@
     <string name="liaison_ble_button_waits">Connects when GPS is started.</string>
     <string name="liaison_ble_button_no_permission">Allow “Nearby devices” for RallyAdvisor in the phone’s settings.</string>
     <string name="liaison_ble_button_bluetooth_off">Turn on Bluetooth on the phone.</string>
+    <string name="liaison_ble_button_binding">Press the button to bind it to this phone.</string>
     <string name="liaison_ble_button_searching">Looking for the button…</string>
     <string name="liaison_ble_button_connected">Button connected.</string>
     <string name="liaison_use_miles">Show miles</string>

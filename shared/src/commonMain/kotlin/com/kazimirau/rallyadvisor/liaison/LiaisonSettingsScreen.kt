@@ -59,6 +59,7 @@ fun LiaisonSettingsScreen(
                         BleButtonStatus.Off -> Res.string.liaison_ble_button_waits
                         BleButtonStatus.NoPermission -> Res.string.liaison_ble_button_no_permission
                         BleButtonStatus.BluetoothOff -> Res.string.liaison_ble_button_bluetooth_off
+                        BleButtonStatus.Binding -> Res.string.liaison_ble_button_binding
                         BleButtonStatus.Searching -> Res.string.liaison_ble_button_searching
                         BleButtonStatus.Connected -> Res.string.liaison_ble_button_connected
                     },
