@@ -96,7 +96,7 @@
     <string name="liaison_keep_screen_on">Не выключать экран</string>
     <string name="liaison_volume_reset">Кнопки громкости сбрасывают Одометр 1</string>
     <string name="liaison_previous_track_reset">Кнопка «Предыдущий трек» сбрасывает Одометр 1</string>
-    <string name="liaison_previous_track_reset_hint">С гарнитуры или пульта, также поверх других приложений и с выключенным экраном. Если играет музыка, кнопка управляет ею до следующего запуска GPS.</string>
+    <string name="liaison_previous_track_reset_hint">С гарнитуры или пульта, также поверх других приложений, с выключенным экраном и под музыку. После паузы кнопка управляет музыкой, пока та не заиграет снова.</string>
     <string name="liaison_use_miles">Показывать мили</string>
     <string name="liaison_version">Версия %1$s</string>
     <string name="liaison_back">Назад</string>

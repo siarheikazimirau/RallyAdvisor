@@ -12,7 +12,8 @@ import org.junit.Test
 class PreviousTrackButtonTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private var presses = 0
-    private val button = PreviousTrackButton(instrumentation.targetContext) { presses++ }
+    private val passedOn = mutableListOf<Int>()
+    private val button = PreviousTrackButton(instrumentation.targetContext, { _, code -> passedOn += code }) { presses++ }
 
     private fun hold(on: Boolean) = instrumentation.runOnMainSync { button.hold(on) }
 
@@ -48,13 +49,28 @@ class PreviousTrackButtonTest {
     }
 
     @Test
-    fun otherMediaButtonsDoNothing() {
+    fun otherMediaButtonsGoToTheMusicApp() {
+        val others = listOf(
+            KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD,
+        )
+        hold(true)
+        others.forEach {
+            press(it)
+            Thread.sleep(800)   // the button is taken back after a moment
+        }
+        assertEquals(others, passedOn)
+        assertEquals(0, presses)
+        press(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
+        assertEquals(1, presses)
+    }
+
+    @Test
+    fun releasedRightAfterPassingAKeyOnItStaysReleased() {
         hold(true)
         press(KeyEvent.KEYCODE_MEDIA_NEXT)
-        press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
-        press(KeyEvent.KEYCODE_MEDIA_PLAY)
-        press(KeyEvent.KEYCODE_MEDIA_PAUSE)
-        assertEquals(0, presses)
+        hold(false)
+        Thread.sleep(700)
+        assertNull(button.sessionToken)
     }
 
     @Test
