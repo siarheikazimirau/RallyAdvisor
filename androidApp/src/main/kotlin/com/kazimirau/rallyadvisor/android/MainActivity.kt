@@ -159,6 +159,7 @@ class MainActivity : ComponentActivity() {
                 backHandler = { enabled, onBack -> BackHandler(enabled = enabled, onBack = onBack) },
                 onRecceSettingsOpenChange = { recceSettingsOpen = it },
                 onLiaisonSettingsOpenChange = { liaisonSettingsOpen = it },
+                osmandAvailable = true,
             )
         }
     }

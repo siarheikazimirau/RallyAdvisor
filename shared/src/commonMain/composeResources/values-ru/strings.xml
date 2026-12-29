@@ -96,6 +96,9 @@
     <string name="liaison_keep_screen_on">Не выключать экран</string>
     <string name="liaison_volume_reset">Кнопки громкости сбрасывают Одометр 1</string>
     <string name="liaison_use_miles">Показывать мили</string>
+    <string name="liaison_integrations_title">Интеграция со сторонними сервисами</string>
+    <string name="liaison_osmand_widget">Виджет OsmAnd</string>
+    <string name="liaison_osmand_widget_hint">Показывает оба одометра виджетами на карте OsmAnd, пока работает GPS.</string>
     <string name="liaison_version">Версия %1$s</string>
     <string name="liaison_back">Назад</string>
     <string name="liaison_digit_up">Цифра больше</string>

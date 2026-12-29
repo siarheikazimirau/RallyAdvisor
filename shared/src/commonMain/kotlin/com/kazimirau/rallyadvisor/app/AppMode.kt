@@ -13,7 +13,10 @@ enum class AppMode(val title: String) {
     Liaison("Liaison"),
 }
 
-/** Small app-wide settings. A value that was never saved loads as `true` (and the last mode as null), except [loadUseMiles], which loads as `false`. */
+/**
+ * Small app-wide settings. A value that was never saved loads as `true` (and the last mode as null), except
+ * [loadUseMiles] and [loadOsmandWidgets], which load as `false`.
+ */
 interface AppSettingsStorage {
     fun loadLastMode(): AppMode?
     fun saveLastMode(mode: AppMode)
@@ -25,6 +28,8 @@ interface AppSettingsStorage {
     fun saveVolumeKeyResets(on: Boolean)
     fun loadUseMiles(): Boolean
     fun saveUseMiles(on: Boolean)
+    fun loadOsmandWidgets(): Boolean
+    fun saveOsmandWidgets(on: Boolean)
     fun loadSlotLayout(): SlotLayout
     fun saveSlotLayout(layout: SlotLayout)
     fun loadSlotStyles(): SlotStyles
@@ -64,6 +69,7 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     private val _keepScreenOn = MutableStateFlow(storage.loadKeepScreenOn())
     private val _volumeKeyResets = MutableStateFlow(storage.loadVolumeKeyResets())
     private val _useMiles = MutableStateFlow(storage.loadUseMiles())
+    private val _osmandWidgets = MutableStateFlow(storage.loadOsmandWidgets())
     private val _slotLayout = MutableStateFlow(storage.loadSlotLayout())
     private val _slotStyles = MutableStateFlow(storage.loadSlotStyles())
     private val _screen = MutableStateFlow(initialScreen())
@@ -73,6 +79,9 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     val keepScreenOn: StateFlow<Boolean> = _keepScreenOn.asStateFlow()
     val volumeKeyResets: StateFlow<Boolean> = _volumeKeyResets.asStateFlow()
     val useMiles: StateFlow<Boolean> = _useMiles.asStateFlow()
+
+    /** The trip meters are shown as widgets on the OsmAnd map (Android). Off by default: OsmAnd is not even contacted. */
+    val osmandWidgets: StateFlow<Boolean> = _osmandWidgets.asStateFlow()
     val slotLayout: StateFlow<SlotLayout> = _slotLayout.asStateFlow()
     val slotStyles: StateFlow<SlotStyles> = _slotStyles.asStateFlow()
 
@@ -106,6 +115,7 @@ class AppNavigator(private val storage: AppSettingsStorage) {
         _keepScreenOn.value = storage.loadKeepScreenOn()
         _volumeKeyResets.value = storage.loadVolumeKeyResets()
         _useMiles.value = storage.loadUseMiles()
+        _osmandWidgets.value = storage.loadOsmandWidgets()
         _slotLayout.value = storage.loadSlotLayout()
         _slotStyles.value = storage.loadSlotStyles()
         _screen.value = launchScreen(active)
@@ -158,6 +168,11 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     fun setUseMiles(on: Boolean) {
         storage.saveUseMiles(on)
         _useMiles.value = on
+    }
+
+    fun setOsmandWidgets(on: Boolean) {
+        storage.saveOsmandWidgets(on)
+        _osmandWidgets.value = on
     }
 
     /** A pick in a slot's menu: [type] goes to [slot], the type that was there takes [type]'s old place. */

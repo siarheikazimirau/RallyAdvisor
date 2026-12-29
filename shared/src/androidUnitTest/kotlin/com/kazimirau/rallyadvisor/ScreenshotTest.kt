@@ -11,6 +11,7 @@ import com.kazimirau.rallyadvisor.liaison.EditorTarget
 import com.kazimirau.rallyadvisor.liaison.GpsFix
 import com.kazimirau.rallyadvisor.liaison.LiaisonModel
 import com.kazimirau.rallyadvisor.liaison.LiaisonScreen
+import com.kazimirau.rallyadvisor.liaison.LiaisonSettingsScreen
 import com.kazimirau.rallyadvisor.liaison.LiaisonSnapshot
 import com.kazimirau.rallyadvisor.liaison.LiaisonStorage
 import com.kazimirau.rallyadvisor.liaison.WallClock
@@ -105,6 +106,30 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
     fun liaisonPortraitRussian() = shoot("liaison-portrait-ru") { Liaison() }
+
+    /** Liaison settings on Android: the "Integration with third-party services" group with the OsmAnd widget switch (off). */
+    @Composable
+    private fun LiaisonSettings() = LiaisonSettingsScreen(
+        keepScreenOn = true,
+        onKeepScreenOn = {},
+        volumeKeyResets = true,
+        onVolumeKeyResets = {},
+        useMiles = false,
+        onUseMiles = {},
+        version = "1.0",
+        onBack = {},
+        osmandWidgets = false,
+        onOsmandWidgets = {},
+        osmandAvailable = true,
+    )
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettings() = shoot("liaison-settings") { LiaisonSettings() }
+
+    @Test
+    @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettingsRussian() = shoot("liaison-settings-ru") { LiaisonSettings() }
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")

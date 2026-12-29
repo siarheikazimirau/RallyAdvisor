@@ -40,6 +40,12 @@ class SharedPrefsAppSettingsStorage(context: Context, prefsName: String = DEFAUL
         prefs.edit().putBoolean(KEY_USE_MILES, on).apply()
     }
 
+    override fun loadOsmandWidgets(): Boolean = prefs.all[KEY_OSMAND_WIDGETS] as? Boolean ?: false
+
+    override fun saveOsmandWidgets(on: Boolean) {
+        prefs.edit().putBoolean(KEY_OSMAND_WIDGETS, on).apply()
+    }
+
     override fun loadSlotLayout(): SlotLayout = SlotLayout.decode(prefs.all[KEY_SLOTS] as? String)
 
     override fun saveSlotLayout(layout: SlotLayout) {
@@ -59,6 +65,7 @@ class SharedPrefsAppSettingsStorage(context: Context, prefsName: String = DEFAUL
         private const val KEY_KEEP_ON = "keep_screen_on"
         private const val KEY_VOLUME_RESETS = "volume_key_resets"
         private const val KEY_USE_MILES = "use_miles"
+        private const val KEY_OSMAND_WIDGETS = "osmand_widgets"
         private const val KEY_SLOTS = "liaison_slots"
         private const val KEY_COLORS = "liaison_slot_colors"
     }

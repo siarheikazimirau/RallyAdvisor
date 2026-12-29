@@ -37,6 +37,9 @@ fun LiaisonSettingsScreen(
     version: String,
     onBack: () -> Unit,
     volumeKeysAvailable: Boolean = true,
+    osmandWidgets: Boolean = false,
+    onOsmandWidgets: (Boolean) -> Unit = {},
+    osmandAvailable: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -48,6 +51,23 @@ fun LiaisonSettingsScreen(
         SwitchRow(stringResource(Res.string.liaison_keep_screen_on), keepScreenOn, onKeepScreenOn)
         if (volumeKeysAvailable) SwitchRow(stringResource(Res.string.liaison_volume_reset), volumeKeyResets, onVolumeKeyResets)
         SwitchRow(stringResource(Res.string.liaison_use_miles), useMiles, onUseMiles)
+        if (osmandAvailable) {
+            // Integration with third-party services. Only on Android: OsmAnd for iOS has no widget API.
+            Text(
+                stringResource(Res.string.liaison_integrations_title),
+                Modifier.padding(top = 8.dp),
+                color = RallyColors.caption,
+                fontSize = 14.sp,
+                fontFamily = LocalRallyFonts.current.caption,
+            )
+            SwitchRow(stringResource(Res.string.liaison_osmand_widget), osmandWidgets, onOsmandWidgets)
+            Text(
+                stringResource(Res.string.liaison_osmand_widget_hint),
+                color = RallyColors.caption,
+                fontSize = 13.sp,
+                fontFamily = LocalRallyFonts.current.caption,
+            )
+        }
         Caption(stringResource(Res.string.liaison_version, version))
         PrivacyPolicyLink()
         OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {

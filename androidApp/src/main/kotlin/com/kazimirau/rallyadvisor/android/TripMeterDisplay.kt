@@ -31,10 +31,14 @@ interface TripMeterDisplay {
     fun askPermission(activity: Activity)
 }
 
-/** Keeps [display] showing the trip meters while GPS tracking runs, in the unit set in the app, and clears it after. */
+/**
+ * Keeps [display] showing the trip meters while GPS tracking runs and the OsmAnd widget switch is on, in the unit set in
+ * the app, and clears it otherwise. With the switch off (the default) [display] is never shown anything, so OsmAnd is not
+ * bound, not started and its permission dialog never opens.
+ */
 fun CoroutineScope.feedTripMeters(model: LiaisonModel, navigator: AppNavigator, display: TripMeterDisplay): Job = launch {
-    combine(model.state, navigator.useMiles) { state, miles ->
-        state.odometerReadout(if (miles) DistanceUnit.Mi else DistanceUnit.Km)
+    combine(model.state, navigator.useMiles, navigator.osmandWidgets) { state, miles, enabled ->
+        if (enabled) state.odometerReadout(if (miles) DistanceUnit.Mi else DistanceUnit.Km) else null
     }.distinctUntilChanged().collect { readout ->
         if (readout != null) display.show(readout) else display.clear()
     }

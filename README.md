@@ -104,7 +104,7 @@ Navigating with OsmAnd? Both odometers show up as widgets on its map, so the tri
 
 Tap the **ODO 1** widget to reset Odometer 1, as in the app.
 
-Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long tap on a widget, **Add widget**.
+Turn on **OsmAnd widget** under *Integration with third-party services* in the Liaison settings (it is off by default). Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long tap on a widget, **Add widget**.
 </td>
 <td width="50%" align="center">
   <img src="docs/assets/readme-features/osmand-widget.webp" alt="Odometers as widgets on the OsmAnd map; a tap resets Odometer 1" width="280" />
