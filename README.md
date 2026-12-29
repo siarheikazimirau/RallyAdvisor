@@ -95,6 +95,11 @@ Both layouts are built for a quick glance from the seats.
   <img src="docs/assets/readme-features/liaison-landscape.webp" alt="Liaison mode in landscape" width="420" />
 </td>
 </tr>
+</table>
+
+## Integration with third-party applications
+
+<table>
 <tr>
 <td width="50%" valign="middle">
 
@@ -104,7 +109,7 @@ Navigating with OsmAnd? Both odometers show up as widgets on its map, so the tri
 
 Tap the **ODO 1** widget to reset Odometer 1, as in the app.
 
-Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long tap on a widget, **Add widget**.
+Turn on **OsmAnd widget** under *Integration with third-party services* in the Liaison settings (it is off by default). Allow RallyAdvisor once in OsmAnd's dialog, then add both RallyAdvisor widgets in OsmAnd: **Menu**, **Configure screen**, **Right panel**.
 </td>
 <td width="50%" align="center">
   <img src="docs/assets/readme-features/osmand-widget.webp" alt="Odometers as widgets on the OsmAnd map; a tap resets Odometer 1" width="280" />
@@ -137,7 +142,7 @@ Needs JDK 17 and the Android SDK (`sdk.dir` in `local.properties`, which is git-
 
 Instrumented tests (`:androidApp:connectedDebugAndroidTest`) change the app's saved settings. Run them on an emulator, not on a phone you use.
 
-Android: `minSdk` 24, `targetSdk` 36. Release signing reads the keystore path and password from the environment variables `RALLY_KEYSTORE_FILE` and `RALLY_KEYSTORE_PASSWORD`; without them the release build is left unsigned. No key is stored in this repository.
+Android: `minSdk` 24, `targetSdk` 36.
 
 iOS: needs macOS, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen). Create `iosApp/local.xcconfig` containing `DEVELOPMENT_TEAM = <your team id>` (it is included by `iosApp/Version.xcconfig`, which holds the app version for both platforms), run `xcodegen` inside `iosApp/`, then open the generated project. The first build runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode`. The minimum iOS version is 16.0.
 
