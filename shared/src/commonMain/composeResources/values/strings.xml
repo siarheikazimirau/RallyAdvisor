@@ -98,7 +98,7 @@
     <string name="liaison_ble_button_reset">Bluetooth button resets Odometer 1</string>
     <string name="liaison_ble_button_hint">A RallyAdvisor button on the handlebar. It also works with another app in front, the screen off or music playing.</string>
     <string name="liaison_ble_button_waits">Connects when GPS is started.</string>
-    <string name="liaison_ble_button_no_permission">Allow “Nearby devices” for RallyAdvisor in the phone’s settings.</string>
+    <string name="liaison_ble_button_no_permission">Allow Bluetooth (“Nearby devices” on Android) for RallyAdvisor in the phone’s settings.</string>
     <string name="liaison_ble_button_bluetooth_off">Turn on Bluetooth on the phone.</string>
     <string name="liaison_ble_button_binding">Press the button to bind it to this phone.</string>
     <string name="liaison_ble_button_searching">Looking for the button…</string>

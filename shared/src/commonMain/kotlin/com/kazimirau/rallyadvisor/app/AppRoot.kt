@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
  * The app shell: the mode selection, Recce, or Liaison. [backHandler] is the platform hook: while enabled it must call
  * `onBack` when the system Back action happens. A null [onCloseApp] hides the Close app button, and
  * [volumeKeysAvailable] false hides the two volume-key switches (iOS can do neither). A null [bleButtonStatus]
- * hides the switch for the Bluetooth button (Android only so far).
+ * hides the switch for the Bluetooth button.
  */
 @Composable
 fun AppRoot(

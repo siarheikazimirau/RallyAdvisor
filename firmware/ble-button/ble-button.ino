@@ -17,7 +17,7 @@ static const uint32_t LED = NRF_GPIO_PIN_MAP(0, 15);
 static const uint32_t BUTTON = NRF_GPIO_PIN_MAP(0, 17);
 static const uint32_t DEBOUNCE_MS = 15;
 static const uint32_t BIND_WINDOW_MS = 20000;  // a free button can be bound this long after a press
-static const uint32_t KEY_TIMEOUT_MS = 5000;   // a phone that does not show its key by then is dropped
+static const uint32_t KEY_TIMEOUT_MS = 10000;  // a phone that does not show its key by then is dropped
 static const uint32_t RESET_MIN_MS = 5000;     // held from power-on and let go within these limits: forget the owner
 static const uint32_t RESET_MAX_MS = 15000;
 
@@ -126,8 +126,6 @@ void onConnect(uint16_t handle) {
   keyArrived = false;
   connectedAt = millis();
   phone = handle;
-  // Answers within about 50 ms, but may sleep through 9 of 10 radio slots while nothing happens.
-  Bluefruit.Connection(handle)->requestConnectionParameter(40, 9, 600);
   Serial.println("connected");
 }
 
@@ -159,6 +157,9 @@ void checkPhone() {
   if (ok || binds) {
     accepted = true;
     bindUntil = 0;
+    // From here on the button may sleep through 9 of 10 radio slots while nothing happens. Not earlier: every answer to
+    // the phone then takes up to half a second, and Apple devices ask so much at first that the key would come too late.
+    Bluefruit.Connection(phone)->requestConnectionParameter(40, 9, 600);
     send(ACCEPTED);
     Serial.println(binds ? "bound" : "owner is here");
     if (binds) {

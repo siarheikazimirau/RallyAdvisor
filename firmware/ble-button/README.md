@@ -31,6 +31,6 @@ The advert has the service `6b1f0001-3c5e-4c0b-9d57-5a3f7e2ab6c4` and manufactur
 | `6b1f0002-3c5e-4c0b-9d57-5a3f7e2ab6c4` | notify | the number of presses (wraps at 256), then the event: 0 up, 1 down, 2 key accepted, 3 key refused |
 | `6b1f0003-3c5e-4c0b-9d57-5a3f7e2ab6c4` | write | the phone's key, 20 random bytes |
 
-The phone turns notifications on, writes its key and waits for event 2 or 3. A free button that was just pressed takes the key as its owner. A phone with another key, or without one for 5 seconds, is disconnected.
+The phone turns notifications on, writes its key and waits for event 2 or 3. A free button that was just pressed takes the key as its owner. A phone with another key, or without one for 10 seconds, is disconnected.
 
 The key goes over the air unencrypted when the phone connects. It keeps other riders' phones away; it is not meant to stop an attacker with a radio sniffer.

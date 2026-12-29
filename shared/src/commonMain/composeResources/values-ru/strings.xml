@@ -98,7 +98,7 @@
     <string name="liaison_ble_button_reset">Bluetooth-кнопка сбрасывает Одометр 1</string>
     <string name="liaison_ble_button_hint">Кнопка RallyAdvisor на руле. Работает и поверх других приложений, с выключенным экраном и под музыку.</string>
     <string name="liaison_ble_button_waits">Подключится, когда запущен GPS.</string>
-    <string name="liaison_ble_button_no_permission">Разрешите RallyAdvisor «Устройства поблизости» в настройках телефона.</string>
+    <string name="liaison_ble_button_no_permission">Разрешите RallyAdvisor доступ к Bluetooth (на Android – «Устройства поблизости») в настройках телефона.</string>
     <string name="liaison_ble_button_bluetooth_off">Включите Bluetooth на телефоне.</string>
     <string name="liaison_ble_button_binding">Нажмите кнопку, чтобы привязать её к этому телефону.</string>
     <string name="liaison_ble_button_searching">Ищу кнопку…</string>

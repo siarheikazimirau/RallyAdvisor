@@ -3,7 +3,10 @@ package com.kazimirau.rallyadvisor.liaison
 import com.kazimirau.rallyadvisor.liaison.BleButtonProtocol.Event
 import com.kazimirau.rallyadvisor.liaison.BleButtonProtocol.event
 import com.kazimirau.rallyadvisor.liaison.BleButtonProtocol.isForMe
+import com.kazimirau.rallyadvisor.liaison.BleButtonProtocol.keyFromText
+import com.kazimirau.rallyadvisor.liaison.BleButtonProtocol.keyToText
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
@@ -46,6 +49,19 @@ class BleButtonProtocolTest {
         assertFalse(isForMe(free, key, binding = true))
         assertTrue(isForMe(pressed, key, binding = true))
         assertFalse(isForMe(pressed, key, binding = false))
+    }
+
+    @Test
+    fun theKeySurvivesSaving() {
+        assertContentEquals(key, keyFromText(keyToText(key)))
+        assertEquals("c8c9", keyToText(key).take(4))
+    }
+
+    @Test
+    fun aBrokenSavedKeyIsNoKey() {
+        listOf(null, "", "c8", "zz".repeat(BleButtonProtocol.KEY_LENGTH), "00".repeat(BleButtonProtocol.KEY_LENGTH + 1)).forEach {
+            assertNull(keyFromText(it))
+        }
     }
 
     @Test

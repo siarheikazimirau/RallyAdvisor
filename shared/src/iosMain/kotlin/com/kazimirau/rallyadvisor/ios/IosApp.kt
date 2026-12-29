@@ -59,6 +59,9 @@ object IosApp {
         IosLiaisonController(liaisonModel) { navigator.screen.value.activeMode == AppMode.Liaison }
     }
 
+    /** Held while tracking runs. */
+    val bleButton: IosBleButton by lazy { IosBleButton { liaisonModel.tapReset() } }
+
     val appVersion: String
         get() = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: ""
 
@@ -103,6 +106,13 @@ object IosApp {
                     }
                 }
         }
+        // The Bluetooth button works while tracking runs, if the rider turned it on; turning it off forgets the button.
+        scope.launch {
+            combine(liaisonModel.state.map { it.tracking }, navigator.bleButtonResets) { tracking, on -> tracking && on }
+                .distinctUntilChanged()
+                .collect(bleButton::hold)
+        }
+        scope.launch { navigator.bleButtonResets.collect { on -> if (!on) bleButton.forget() } }
         // The screen stays on in Recce always, and in Liaison when the setting is on.
         scope.launch(Dispatchers.Main) {
             combine(navigator.screen, navigator.keepScreenOn) { screen, keepOn ->

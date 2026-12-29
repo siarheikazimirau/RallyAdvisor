@@ -38,6 +38,16 @@ object BleButtonProtocol {
         }
     }
 
+    /** How the key is kept in the settings. */
+    fun keyToText(key: ByteArray): String = key.joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+
+    /** Null when [text] is missing or is not a key. */
+    fun keyFromText(text: String?): ByteArray? {
+        if (text == null || text.length != 2 * KEY_LENGTH) return null
+        val bytes = text.chunked(2).map { (it.toIntOrNull(16) ?: return null).toByte() }
+        return bytes.toByteArray()
+    }
+
     private const val WAITS_FOR_OWNER = 1
     private const val OWNED = 2
 }

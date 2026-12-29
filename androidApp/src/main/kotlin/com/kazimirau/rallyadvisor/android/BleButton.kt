@@ -55,11 +55,10 @@ class BleButton(private val context: Context, private val onPress: () -> Unit) {
 
     /** This phone's key. Made once and kept, also by [forget], so the phone can always come back to its own button. */
     private val key: ByteArray by lazy {
-        val saved = prefs.all[KEY_KEY] as? String
-        saved?.chunked(2)?.mapNotNull { it.toIntOrNull(16)?.toByte() }?.toByteArray()?.takeIf { it.size == BleButtonProtocol.KEY_LENGTH }
+        BleButtonProtocol.keyFromText(prefs.all[KEY_KEY] as? String)
             ?: ByteArray(BleButtonProtocol.KEY_LENGTH).also { new ->
                 SecureRandom().nextBytes(new)
-                prefs.edit().putString(KEY_KEY, new.joinToString("") { "%02x".format(it) }).apply()
+                prefs.edit().putString(KEY_KEY, BleButtonProtocol.keyToText(new)).apply()
             }
     }
 
