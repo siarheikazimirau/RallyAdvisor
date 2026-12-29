@@ -38,6 +38,9 @@ class RallyAdvisorApp : Application() {
         )
     }
 
+    /** Held by [LiaisonService] while tracking runs; lives here because the settings screen shows its state. */
+    val bleButton: BleButton by lazy { BleButton(this) { liaisonModel.tapReset() } }
+
     val recce: RecceViewModel by lazy {
         RecceViewModel(
             source = AndroidOrientationSource(this),

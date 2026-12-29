@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.kazimirau.rallyadvisor.App
+import com.kazimirau.rallyadvisor.liaison.BleButtonStatus
 import com.kazimirau.rallyadvisor.liaison.DistanceUnit
 import com.kazimirau.rallyadvisor.liaison.LiaisonModel
 import com.kazimirau.rallyadvisor.liaison.LiaisonScreen
@@ -16,11 +17,13 @@ import com.kazimirau.rallyadvisor.liaison.LiaisonSettingsScreen
 import com.kazimirau.rallyadvisor.liaison.WallClock
 import com.kazimirau.rallyadvisor.recce.Clock
 import com.kazimirau.rallyadvisor.recce.RecceViewModel
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The app shell: the mode selection, Recce, or Liaison. [backHandler] is the platform hook: while enabled it must call
  * `onBack` when the system Back action happens. A null [onCloseApp] hides the Close app button, and
- * [volumeKeysAvailable] false hides the two volume-key switches (iOS can do neither).
+ * [volumeKeysAvailable] false hides the two volume-key switches (iOS can do neither). A null [bleButtonStatus]
+ * hides the switch for the Bluetooth button.
  */
 @Composable
 fun AppRoot(
@@ -37,11 +40,13 @@ fun AppRoot(
     onRecceSettingsOpenChange: (Boolean) -> Unit = {},
     onLiaisonSettingsOpenChange: (Boolean) -> Unit = {},
     volumeKeysAvailable: Boolean = true,
+    bleButtonStatus: StateFlow<BleButtonStatus>? = null,
 ) {
     val screen by navigator.screen.collectAsState()
     val launchInLast by navigator.launchInLastMode.collectAsState()
     val keepScreenOn by navigator.keepScreenOn.collectAsState()
     val volumeKeyResets by navigator.volumeKeyResets.collectAsState()
+    val bleButtonResets by navigator.bleButtonResets.collectAsState()
     val useMiles by navigator.useMiles.collectAsState()
     val slotLayout by navigator.slotLayout.collectAsState()
     val slotStyles by navigator.slotStyles.collectAsState()
@@ -84,11 +89,14 @@ fun AppRoot(
                         onKeepScreenOn = navigator::setKeepScreenOn,
                         volumeKeyResets = volumeKeyResets,
                         onVolumeKeyResets = navigator::setVolumeKeyResets,
+                        bleButtonResets = bleButtonResets,
+                        onBleButtonResets = navigator::setBleButtonResets,
                         useMiles = useMiles,
                         onUseMiles = navigator::setUseMiles,
                         version = appVersion,
                         onBack = { liaisonSettingsOpen = false },
                         volumeKeysAvailable = volumeKeysAvailable,
+                        bleButtonStatus = bleButtonStatus?.collectAsState()?.value,
                     )
                 } else {
                     LiaisonScreen(

@@ -123,6 +123,27 @@ class AppNavigatorTest {
     }
 
     @Test
+    fun bleButtonResetsDefaultsOff() {
+        assertFalse(navigator().bleButtonResets.value)
+    }
+
+    @Test
+    fun setBleButtonResetsSavesAndPublishes() {
+        val n = navigator()
+        n.setBleButtonResets(true)
+        assertTrue(n.bleButtonResets.value)
+        assertTrue(storage.bleButtonResets)
+    }
+
+    @Test
+    fun onLaunchRereadsBleButtonResets() {
+        val n = navigator()
+        storage.bleButtonResets = true
+        n.onLaunch()
+        assertTrue(n.bleButtonResets.value)
+    }
+
+    @Test
     fun setUseMilesSavesAndPublishes() {
         val n = navigator()
         n.setUseMiles(true)

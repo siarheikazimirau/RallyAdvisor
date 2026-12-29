@@ -112,6 +112,10 @@ Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long
 </tr>
 </table>
 
+### Bluetooth button
+
+A small button on the handlebar or the steering wheel that resets **Odometer 1** without touching the phone: with another app in front, with the screen off and while music plays. You build it yourself from a cheap nRF52840 board; the firmware and step-by-step instructions are in [firmware/ble-button](firmware/ble-button/README.md). Turn it on in the Liaison settings. The app asks for Bluetooth only then.
+
 ## Layout
 
 | Folder | What is in it |
@@ -119,6 +123,7 @@ Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long
 | `shared/` | Kotlin Multiplatform module: logic and Compose UI in `commonMain` (`app/`, `liaison/`, `recce/`), English and Russian strings and fonts in `composeResources`, unit tests, iOS targets |
 | `androidApp/` | Android host: `MainActivity`, sensors, storage, location service, resources, instrumented tests |
 | `iosApp/` | iOS host: Swift entry point, assets, `project.yml` (the Xcode project is generated from it) |
+| `firmware/` | The firmware of the Bluetooth button (Arduino, nRF52840) |
 | `third_party/` | Licences of the parts that are not RallyAdvisor's own: the bundled font (Roboto Condensed, SIL OFL 1.1), the Lucide icons (ISC) and the OsmAnd API files in the Android app (GPL 3.0), with a note on where those files come from |
 
 Platform-free logic lives in `shared/commonMain`; Android-only code (sensors, SharedPreferences, services) lives in `androidApp`.

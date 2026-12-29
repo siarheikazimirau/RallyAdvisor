@@ -21,6 +21,7 @@ fun MainViewController(): UIViewController {
             // Close app and the volume keys do not exist on iOS.
             onCloseApp = null,
             volumeKeysAvailable = false,
+            bleButtonStatus = IosApp.bleButton.status,
         )
     }
 }

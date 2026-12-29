@@ -43,7 +43,8 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UIRequiresFullScreen: true
         CADisableMinimumFrameDurationOnPhone: true
-        UIBackgroundModes: [location]
+        UIBackgroundModes: [location, bluetooth-central]
+        NSBluetoothAlwaysUsageDescription: RallyAdvisor connects to a RallyAdvisor Bluetooth button that resets Odometer 1.
         NSLocationWhenInUseUsageDescription: RallyAdvisor uses your location to count distance and show speed in Liaison mode, also while the screen is locked.
         NSLocationTemporaryUsageDescriptionDictionary:
           OdometerPrecise: Precise location is needed to count distance correctly.

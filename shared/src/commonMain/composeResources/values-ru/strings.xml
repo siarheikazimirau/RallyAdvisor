@@ -95,6 +95,14 @@
     <string name="liaison_settings_title">Настройки Liaison</string>
     <string name="liaison_keep_screen_on">Не выключать экран</string>
     <string name="liaison_volume_reset">Кнопки громкости сбрасывают Одометр 1</string>
+    <string name="liaison_ble_button_reset">Bluetooth-кнопка сбрасывает Одометр 1</string>
+    <string name="liaison_ble_button_hint">Кнопка RallyAdvisor на руле. Работает и поверх других приложений, с выключенным экраном и под музыку.</string>
+    <string name="liaison_ble_button_waits">Подключится, когда запущен GPS.</string>
+    <string name="liaison_ble_button_no_permission">Разрешите RallyAdvisor доступ к Bluetooth (на Android – «Устройства поблизости») в настройках телефона.</string>
+    <string name="liaison_ble_button_bluetooth_off">Включите Bluetooth на телефоне.</string>
+    <string name="liaison_ble_button_binding">Нажмите кнопку, чтобы привязать её к этому телефону.</string>
+    <string name="liaison_ble_button_searching">Ищу кнопку…</string>
+    <string name="liaison_ble_button_connected">Кнопка подключена.</string>
     <string name="liaison_use_miles">Показывать мили</string>
     <string name="liaison_version">Версия %1$s</string>
     <string name="liaison_back">Назад</string>
