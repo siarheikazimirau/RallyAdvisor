@@ -137,7 +137,7 @@ Needs JDK 17 and the Android SDK (`sdk.dir` in `local.properties`, which is git-
 
 Instrumented tests (`:androidApp:connectedDebugAndroidTest`) change the app's saved settings. Run them on an emulator, not on a phone you use.
 
-Android: `minSdk` 24, `targetSdk` 36. Release signing reads the keystore path and password from the environment variables `RALLY_KEYSTORE_FILE` and `RALLY_KEYSTORE_PASSWORD`; without them the release build is left unsigned. No key is stored in this repository.
+Android: `minSdk` 24, `targetSdk` 36.
 
 iOS: needs macOS, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen). Create `iosApp/local.xcconfig` containing `DEVELOPMENT_TEAM = <your team id>` (it is included by `iosApp/Version.xcconfig`, which holds the app version for both platforms), run `xcodegen` inside `iosApp/`, then open the generated project. The first build runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode`. The minimum iOS version is 16.0.
 
