@@ -95,6 +95,11 @@ Both layouts are built for a quick glance from the seats.
   <img src="docs/assets/readme-features/liaison-landscape.webp" alt="Liaison mode in landscape" width="420" />
 </td>
 </tr>
+</table>
+
+## Integration with third-party applications
+
+<table>
 <tr>
 <td width="50%" valign="middle">
 
