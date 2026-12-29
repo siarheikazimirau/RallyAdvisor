@@ -114,7 +114,7 @@ Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: long
 
 ### Bluetooth button
 
-A small button on the handlebar or the steering wheel that resets **Odometer 1** without touching the phone: with another app in front, with the screen off and while music plays. You build it yourself from a cheap nRF52840 board; the firmware, the wiring and how to bind it to a phone are in [firmware/ble-button](firmware/ble-button/README.md). Turn it on in the Liaison settings. The app asks for Bluetooth only then.
+A small button on the handlebar or the steering wheel that resets **Odometer 1** without touching the phone: with another app in front, with the screen off and while music plays. You build it yourself from a cheap nRF52840 board; the firmware and step-by-step instructions are in [firmware/ble-button](firmware/ble-button/README.md). Turn it on in the Liaison settings. The app asks for Bluetooth only then.
 
 ## Layout
 

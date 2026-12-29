@@ -1,26 +1,58 @@
-# RallyAdvisor button
+# RallyAdvisor button: build your own
 
-Firmware for a one-button Bluetooth LE remote. The app (Android and iOS) connects to it directly and resets Odometer 1 on a press.
+A small Bluetooth button for the handlebar or the steering wheel. A press resets Odometer 1 in RallyAdvisor (Android and iOS), also with another app in front or the screen off. There is no ready-made one to buy: this page is all you need to make it.
 
-- **Board:** Pro Micro nRF52840 (nice!nano compatible) with the UF2 bootloader and SoftDevice S140 6.1.1.
-- **Wiring:** a normally open button between pin `017` and `GND`.
-- **Light:** the board's LED is on while the button is down, and blinks three times when the button gets an owner.
+## 1. Parts
 
-## Owner
+- **Board:** Pro Micro nRF52840 (nice!nano compatible) with the UF2 bootloader and SoftDevice S140 6.1.1. Both are named in `INFO_UF2.TXT` on the board's drive, see step 3.
+- **Button:** any push button that closes while pressed and does not latch. For a motorcycle take a waterproof one, for example a handlebar switch.
+- Two wires, a USB-C data cable, a closed plastic case (metal blocks Bluetooth).
 
-A button works with one phone only.
+## 2. Wiring
 
-- **Bind:** turn on the switch in the app's Liaison settings, start GPS and press the button. A free button can be bound for 20 seconds after a press.
-- **Free it again,** for example for a new phone: hold the button while turning the power on, wait until the LED flickers (5 seconds), and let go within 15 seconds.
+One leg of the button goes to pin `017`, the other to `GND`. It does not matter which. No resistor is needed.
 
-## Build and flash
+Keep the wires short, twist them together and lead them away from the ignition coil. Let them enter the case from below, so that water does not run in along them.
+
+## 3. Firmware
+
+Needs [arduino-cli](https://arduino.github.io/arduino-cli/) and Python 3. In the root folder of this repository:
 
 ```
 arduino-cli core install adafruit:nrf52 --additional-urls https://adafruit.github.io/arduino-board-index/package_adafruit_index.json
 arduino-cli compile -b adafruit:nrf52:feather52840 --output-dir build firmware/ble-button
 ```
 
-Turn `build/ble-button.ino.hex` into a UF2 file with the package's `tools/uf2conv/uf2conv.py -c -f 0xADA52840`, connect `RST` to `GND` twice quickly, and copy the file to the `NICENANO` drive.
+If the last step fails on a Mac or on Linux while packing, set `LC_ALL=en_US.UTF-8` and run it again.
+
+Turn `build/ble-button.ino.hex` into a UF2 file with `uf2conv.py` from the `tools/uf2conv` folder of the installed package:
+
+```
+python3 uf2conv.py -c -f 0xADA52840 -o ble-button.uf2 build/ble-button.ino.hex
+```
+
+Connect the board over USB and join `RST` to `GND` twice quickly. A drive named `NICENANO` appears. Copy `ble-button.uf2` to it; the board restarts by itself.
+
+Check: the board's LED is on while the button is down, and off when it is up.
+
+## 4. Power
+
+- **From the vehicle:** a 12 V to 5 V USB adapter with a fuse, switched by the ignition, into the board's USB port. Never connect 12 V to the board itself.
+- **From a battery:** a single 3.7 V lithium cell on `B+` and `B-`; the board charges it over USB. Check the polarity first.
+- **From three AA NiMH cells** in a holder on `B+` and `B-`: never plug in USB while they are connected, because the board would charge them as a lithium cell. Do not use alkaline cells, their voltage is too high.
+
+Only USB power has been tried so far. How long a battery lasts has not been measured.
+
+## 5. Bind it to a phone
+
+A button works with one phone only and ignores all others. Do not pair it in the phone's Bluetooth settings.
+
+1. In RallyAdvisor open the Liaison settings and turn on "Bluetooth button resets Odometer 1". Allow Bluetooth.
+2. Start GPS and press the button. The LED blinks three times and the settings say "Button connected". This first press does not reset the odometer, every later one does.
+
+Bind one button at a time: a free button can be bound for 20 seconds after a press.
+
+**To free it,** for example for a new phone: hold the button while turning the power on, wait until the LED flickers (5 seconds), and let go within 15 seconds.
 
 ## Protocol
 
