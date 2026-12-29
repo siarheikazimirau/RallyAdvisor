@@ -1,6 +1,6 @@
 # RallyAdvisor button
 
-Firmware for a one-button Bluetooth LE remote. The Android app connects to it directly and resets Odometer 1 on a press.
+Firmware for a one-button Bluetooth LE remote. The app (Android and iOS) connects to it directly and resets Odometer 1 on a press.
 
 - **Board:** Pro Micro nRF52840 (nice!nano compatible) with the UF2 bootloader and SoftDevice S140 6.1.1.
 - **Wiring:** a normally open button between pin `017` and `GND`.

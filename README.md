@@ -97,6 +97,10 @@ Both layouts are built for a quick glance from the seats.
 </tr>
 </table>
 
+### Bluetooth button
+
+A small button on the handlebar or the steering wheel that resets **Odometer 1** without touching the phone: with another app in front, with the screen off and while music plays. You build it yourself from a cheap nRF52840 board; the firmware, the wiring and how to bind it to a phone are in [firmware/ble-button](firmware/ble-button/README.md). Turn it on in the Liaison settings. The app asks for Bluetooth only then.
+
 ## Layout
 
 | Folder | What is in it |
@@ -104,6 +108,7 @@ Both layouts are built for a quick glance from the seats.
 | `shared/` | Kotlin Multiplatform module: logic and Compose UI in `commonMain` (`app/`, `liaison/`, `recce/`), English and Russian strings and fonts in `composeResources`, unit tests, iOS targets |
 | `androidApp/` | Android host: `MainActivity`, sensors, storage, location service, resources, instrumented tests |
 | `iosApp/` | iOS host: Swift entry point, assets, `project.yml` (the Xcode project is generated from it) |
+| `firmware/` | The firmware of the Bluetooth button (Arduino, nRF52840) |
 | `third_party/` | Licences of the bundled font (Roboto Condensed, SIL OFL 1.1) and of the Lucide icons (ISC) |
 
 Platform-free logic lives in `shared/commonMain`; Android-only code (sensors, SharedPreferences, services) lives in `androidApp`.
