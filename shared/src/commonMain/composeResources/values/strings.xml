@@ -99,6 +99,7 @@
     <string name="liaison_integrations_title">Integration with third-party services</string>
     <string name="liaison_osmand_widget">OsmAnd widget</string>
     <string name="liaison_osmand_widget_hint">Shows both odometers as widgets on the OsmAnd map while GPS tracking runs.</string>
+    <string name="liaison_osmand_add_hint">The widgets are not on the map by themselves. Add them once in OsmAnd: long tap on a widget on the map, Add widget, then choose “RallyAdvisor: Odometer 1” and “RallyAdvisor: Odometer 2”.</string>
     <string name="liaison_version">Version %1$s</string>
     <string name="liaison_back">Back</string>
     <string name="liaison_digit_up">Digit up</string>

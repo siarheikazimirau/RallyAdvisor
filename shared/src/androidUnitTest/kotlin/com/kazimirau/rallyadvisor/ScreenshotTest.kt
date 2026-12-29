@@ -109,7 +109,7 @@ class ScreenshotTest {
 
     /** Liaison settings on Android: the "Integration with third-party services" group with the OsmAnd widget switch (off). */
     @Composable
-    private fun LiaisonSettings() = LiaisonSettingsScreen(
+    private fun LiaisonSettings(osmandOn: Boolean = false) = LiaisonSettingsScreen(
         keepScreenOn = true,
         onKeepScreenOn = {},
         volumeKeyResets = true,
@@ -118,7 +118,7 @@ class ScreenshotTest {
         onUseMiles = {},
         version = "1.0",
         onBack = {},
-        osmandWidgets = false,
+        osmandWidgets = osmandOn,
         onOsmandWidgets = {},
         osmandAvailable = true,
     )
@@ -130,6 +130,15 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
     fun liaisonSettingsRussian() = shoot("liaison-settings-ru") { LiaisonSettings() }
+
+    /** With the OsmAnd switch on, the hint how to add the widgets in OsmAnd appears under it. */
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettingsOsmandOn() = shoot("liaison-settings-osmand-on") { LiaisonSettings(osmandOn = true) }
+
+    @Test
+    @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettingsOsmandOnRussian() = shoot("liaison-settings-osmand-on-ru") { LiaisonSettings(osmandOn = true) }
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")

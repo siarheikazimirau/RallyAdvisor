@@ -67,6 +67,15 @@ fun LiaisonSettingsScreen(
                 fontSize = 13.sp,
                 fontFamily = LocalRallyFonts.current.caption,
             )
+            // OsmAnd does not place the widgets itself: the rider adds them once, and OsmAnd remembers the place.
+            if (osmandWidgets) {
+                Text(
+                    stringResource(Res.string.liaison_osmand_add_hint),
+                    color = RallyColors.text,
+                    fontSize = 13.sp,
+                    fontFamily = LocalRallyFonts.current.caption,
+                )
+            }
         }
         Caption(stringResource(Res.string.liaison_version, version))
         PrivacyPolicyLink()
