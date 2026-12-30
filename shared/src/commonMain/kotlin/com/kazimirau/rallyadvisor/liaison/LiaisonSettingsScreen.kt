@@ -32,6 +32,8 @@ fun LiaisonSettingsScreen(
     onKeepScreenOn: (Boolean) -> Unit,
     volumeKeyResets: Boolean,
     onVolumeKeyResets: (Boolean) -> Unit,
+    previousTrackResets: Boolean,
+    onPreviousTrackResets: (Boolean) -> Unit,
     useMiles: Boolean,
     onUseMiles: (Boolean) -> Unit,
     version: String,
@@ -40,6 +42,7 @@ fun LiaisonSettingsScreen(
     osmandWidgets: Boolean = false,
     onOsmandWidgets: (Boolean) -> Unit = {},
     osmandAvailable: Boolean = false,
+    previousTrackAvailable: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -50,6 +53,12 @@ fun LiaisonSettingsScreen(
         NumberText(stringResource(Res.string.liaison_settings_title), 28.sp)
         SwitchRow(stringResource(Res.string.liaison_keep_screen_on), keepScreenOn, onKeepScreenOn)
         if (volumeKeysAvailable) SwitchRow(stringResource(Res.string.liaison_volume_reset), volumeKeyResets, onVolumeKeyResets)
+        if (previousTrackAvailable) {
+            SwitchRow(
+                stringResource(Res.string.liaison_previous_track_reset), previousTrackResets, onPreviousTrackResets,
+                hint = stringResource(Res.string.liaison_previous_track_reset_hint),
+            )
+        }
         SwitchRow(stringResource(Res.string.liaison_use_miles), useMiles, onUseMiles)
         if (osmandAvailable) {
             // Integration with third-party services. Only on Android: OsmAnd for iOS has no widget API.
@@ -86,15 +95,14 @@ fun LiaisonSettingsScreen(
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit, hint: String? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            label,
-            Modifier.weight(1f),
-            color = RallyColors.text,
-            fontSize = 18.sp,
-            fontFamily = LocalRallyFonts.current.caption,
-        )
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(label, color = RallyColors.text, fontSize = 18.sp, fontFamily = LocalRallyFonts.current.caption)
+            if (hint != null) {
+                Text(hint, color = RallyColors.caption, fontSize = 13.sp, lineHeight = 18.sp, fontFamily = LocalRallyFonts.current.caption)
+            }
+        }
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }

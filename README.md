@@ -63,7 +63,7 @@ For the road sections between stages: **two GPS trip meters**, **speedometer**, 
 
 Distance keeps counting while the app is minimised, and the screen can stay on.
 
-Tap to reset **Odometer 1**.
+Tap to reset **Odometer 1**. On Android the "previous track" button of a headset or a handlebar remote can reset it too, also with another app in front or music playing (off by default, see the Liaison settings).
 
 Long tap to edit or reset **Odometer 2** digit by digit to match the route book. Also Long tap to edit any field.
 </td>

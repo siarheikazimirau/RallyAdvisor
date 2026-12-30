@@ -160,6 +160,7 @@ class MainActivity : ComponentActivity() {
                 onRecceSettingsOpenChange = { recceSettingsOpen = it },
                 onLiaisonSettingsOpenChange = { liaisonSettingsOpen = it },
                 osmandAvailable = true,
+                previousTrackAvailable = true,
             )
         }
     }

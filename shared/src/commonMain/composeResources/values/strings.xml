@@ -95,6 +95,8 @@
     <string name="liaison_settings_title">Liaison settings</string>
     <string name="liaison_keep_screen_on">Keep screen on</string>
     <string name="liaison_volume_reset">Volume buttons reset Odometer 1</string>
+    <string name="liaison_previous_track_reset">“Previous track” button resets Odometer 1</string>
+    <string name="liaison_previous_track_reset_hint">From a headset or a remote, also with another app in front, the screen off or music playing. After a pause the button controls the music until it plays again.</string>
     <string name="liaison_use_miles">Show miles</string>
     <string name="liaison_integrations_title">Integration with third-party services</string>
     <string name="liaison_osmand_widget">OsmAnd widget</string>

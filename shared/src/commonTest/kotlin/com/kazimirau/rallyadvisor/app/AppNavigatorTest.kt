@@ -123,6 +123,27 @@ class AppNavigatorTest {
     }
 
     @Test
+    fun previousTrackResetsDefaultsOff() {
+        assertFalse(navigator().previousTrackResets.value)
+    }
+
+    @Test
+    fun setPreviousTrackResetsSavesAndPublishes() {
+        val n = navigator()
+        n.setPreviousTrackResets(true)
+        assertTrue(n.previousTrackResets.value)
+        assertTrue(storage.previousTrackResets)
+    }
+
+    @Test
+    fun onLaunchRereadsPreviousTrackResets() {
+        val n = navigator()
+        storage.previousTrackResets = true
+        n.onLaunch()
+        assertTrue(n.previousTrackResets.value)
+    }
+
+    @Test
     fun setUseMilesSavesAndPublishes() {
         val n = navigator()
         n.setUseMiles(true)

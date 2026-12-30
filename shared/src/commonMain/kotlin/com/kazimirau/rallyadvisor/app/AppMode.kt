@@ -15,7 +15,7 @@ enum class AppMode(val title: String) {
 
 /**
  * Small app-wide settings. A value that was never saved loads as `true` (and the last mode as null), except
- * [loadUseMiles] and [loadOsmandWidgets], which load as `false`.
+ * [loadUseMiles], [loadOsmandWidgets] and [loadPreviousTrackResets], which load as `false`.
  */
 interface AppSettingsStorage {
     fun loadLastMode(): AppMode?
@@ -26,6 +26,8 @@ interface AppSettingsStorage {
     fun saveKeepScreenOn(on: Boolean)
     fun loadVolumeKeyResets(): Boolean
     fun saveVolumeKeyResets(on: Boolean)
+    fun loadPreviousTrackResets(): Boolean
+    fun savePreviousTrackResets(on: Boolean)
     fun loadUseMiles(): Boolean
     fun saveUseMiles(on: Boolean)
     fun loadOsmandWidgets(): Boolean
@@ -68,6 +70,7 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     private val _launchInLastMode = MutableStateFlow(storage.loadLaunchInLastMode())
     private val _keepScreenOn = MutableStateFlow(storage.loadKeepScreenOn())
     private val _volumeKeyResets = MutableStateFlow(storage.loadVolumeKeyResets())
+    private val _previousTrackResets = MutableStateFlow(storage.loadPreviousTrackResets())
     private val _useMiles = MutableStateFlow(storage.loadUseMiles())
     private val _osmandWidgets = MutableStateFlow(storage.loadOsmandWidgets())
     private val _slotLayout = MutableStateFlow(storage.loadSlotLayout())
@@ -78,6 +81,8 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     val launchInLastMode: StateFlow<Boolean> = _launchInLastMode.asStateFlow()
     val keepScreenOn: StateFlow<Boolean> = _keepScreenOn.asStateFlow()
     val volumeKeyResets: StateFlow<Boolean> = _volumeKeyResets.asStateFlow()
+    /** "Previous track" from a headset or a remote resets Odometer 1 while tracking runs (Android only). */
+    val previousTrackResets: StateFlow<Boolean> = _previousTrackResets.asStateFlow()
     val useMiles: StateFlow<Boolean> = _useMiles.asStateFlow()
 
     /** The trip meters are shown as widgets on the OsmAnd map (Android). Off by default: OsmAnd is not even contacted. */
@@ -114,6 +119,7 @@ class AppNavigator(private val storage: AppSettingsStorage) {
         _launchInLastMode.value = storage.loadLaunchInLastMode()
         _keepScreenOn.value = storage.loadKeepScreenOn()
         _volumeKeyResets.value = storage.loadVolumeKeyResets()
+        _previousTrackResets.value = storage.loadPreviousTrackResets()
         _useMiles.value = storage.loadUseMiles()
         _osmandWidgets.value = storage.loadOsmandWidgets()
         _slotLayout.value = storage.loadSlotLayout()
@@ -163,6 +169,11 @@ class AppNavigator(private val storage: AppSettingsStorage) {
     fun setVolumeKeyResets(on: Boolean) {
         storage.saveVolumeKeyResets(on)
         _volumeKeyResets.value = on
+    }
+
+    fun setPreviousTrackResets(on: Boolean) {
+        storage.savePreviousTrackResets(on)
+        _previousTrackResets.value = on
     }
 
     fun setUseMiles(on: Boolean) {

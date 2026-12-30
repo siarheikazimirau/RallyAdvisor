@@ -16,6 +16,9 @@ import android.os.IBinder
 import android.os.Looper
 import androidx.core.app.NotificationCompat
 import com.kazimirau.rallyadvisor.liaison.GpsFix
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * Keeps GPS fixes flowing into the shared [com.kazimirau.rallyadvisor.liaison.LiaisonModel] while the app is minimised.
@@ -24,6 +27,10 @@ import com.kazimirau.rallyadvisor.liaison.GpsFix
 class LiaisonService : Service() {
     private lateinit var locationManager: LocationManager
     private var receiving = false
+    private val scope = MainScope()
+
+    /** Holds the headset's "previous track" button while tracking runs, if the rider turned that on. */
+    private lateinit var previousTrack: PreviousTrackButton
 
     private val model get() = (application as RallyAdvisorApp).liaisonModel
 
@@ -51,6 +58,7 @@ class LiaisonService : Service() {
     override fun onCreate() {
         super.onCreate()
         locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
+        previousTrack = PreviousTrackButton(this) { model.tapReset() }
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = NotificationChannel(
                 CHANNEL_ID, getString(R.string.notification_channel), NotificationManager.IMPORTANCE_LOW,
@@ -94,6 +102,7 @@ class LiaisonService : Service() {
         return try {
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, listener, Looper.getMainLooper())
             receiving = true
+            scope.launch { (application as RallyAdvisorApp).navigator.previousTrackResets.collect(previousTrack::hold) }
             model.setPermission(true)
             model.setTracking(true)
             // The callbacks above fire only on a change, so read the setting once at the start.
@@ -108,6 +117,8 @@ class LiaisonService : Service() {
     }
 
     override fun onDestroy() {
+        scope.cancel()
+        previousTrack.hold(false)
         // Stop delivery first, then write out the unsaved distance, then report "not tracking".
         if (receiving) locationManager.removeUpdates(listener)
         receiving = false

@@ -26,6 +26,10 @@ class UserDefaultsAppSettingsStorage(prefsName: String = DEFAULT_PREFS_NAME) : A
 
     override fun saveVolumeKeyResets(on: Boolean) = prefs.putBoolean(KEY_VOLUME_RESETS, on)
 
+    override fun loadPreviousTrackResets(): Boolean = prefs.getBoolean(KEY_PREVIOUS_TRACK_RESETS) ?: false
+
+    override fun savePreviousTrackResets(on: Boolean) = prefs.putBoolean(KEY_PREVIOUS_TRACK_RESETS, on)
+
     override fun loadUseMiles(): Boolean = prefs.getBoolean(KEY_USE_MILES) ?: false
 
     override fun saveUseMiles(on: Boolean) = prefs.putBoolean(KEY_USE_MILES, on)
@@ -48,6 +52,7 @@ class UserDefaultsAppSettingsStorage(prefsName: String = DEFAULT_PREFS_NAME) : A
         private const val KEY_LAUNCH_LAST = "launch_in_last_mode"
         private const val KEY_KEEP_ON = "keep_screen_on"
         private const val KEY_VOLUME_RESETS = "volume_key_resets"
+        private const val KEY_PREVIOUS_TRACK_RESETS = "previous_track_resets"
         private const val KEY_USE_MILES = "use_miles"
         private const val KEY_OSMAND_WIDGETS = "osmand_widgets"
         private const val KEY_SLOTS = "liaison_slots"

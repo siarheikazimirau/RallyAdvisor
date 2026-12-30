@@ -114,6 +114,8 @@ class ScreenshotTest {
         onKeepScreenOn = {},
         volumeKeyResets = true,
         onVolumeKeyResets = {},
+        previousTrackResets = false,
+        onPreviousTrackResets = {},
         useMiles = false,
         onUseMiles = {},
         version = "1.0",
