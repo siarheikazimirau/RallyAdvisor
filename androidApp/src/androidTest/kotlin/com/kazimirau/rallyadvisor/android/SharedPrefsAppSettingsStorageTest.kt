@@ -35,6 +35,7 @@ class SharedPrefsAppSettingsStorageTest {
         assertTrue(storage().loadVolumeKeyResets())
         assertFalse(storage().loadPreviousTrackResets())
         assertFalse(storage().loadUseMiles())
+        assertFalse(storage().loadOsmandWidgets())
         assertEquals(SlotLayout(), storage().loadSlotLayout())
         assertEquals(SlotStyles(), storage().loadSlotStyles())
     }
@@ -47,6 +48,7 @@ class SharedPrefsAppSettingsStorageTest {
         storage().saveVolumeKeyResets(false)
         storage().savePreviousTrackResets(true)
         storage().saveUseMiles(true)
+        storage().saveOsmandWidgets(true)
         val custom = SlotLayout(listOf(SlotType.Speed, SlotType.Odometer1, SlotType.Odometer2))
         storage().saveSlotLayout(custom)
         val styles = SlotStyles().with(SlotType.Odometer1, SlotColors(SlotBackground.Navy, SlotDigits.Teal))
@@ -57,6 +59,7 @@ class SharedPrefsAppSettingsStorageTest {
         assertFalse(storage().loadVolumeKeyResets())
         assertTrue(storage().loadPreviousTrackResets())
         assertTrue(storage().loadUseMiles())
+        assertTrue(storage().loadOsmandWidgets())
         assertEquals(custom, storage().loadSlotLayout())
         assertEquals(styles, storage().loadSlotStyles())
     }
@@ -71,10 +74,11 @@ class SharedPrefsAppSettingsStorageTest {
     fun aMistypedValueLoadsAsTheDefault() {
         context.getSharedPreferences(testPrefsName, Context.MODE_PRIVATE).edit()
             .putString("volume_key_resets", "yes").putString("use_miles", "yes")
-            .putString("previous_track_resets", "yes").commit()
+            .putString("previous_track_resets", "yes").putString("osmand_widgets", "yes").commit()
         assertTrue(storage().loadVolumeKeyResets())
         assertFalse(storage().loadPreviousTrackResets())
         assertFalse(storage().loadUseMiles())
+        assertFalse(storage().loadOsmandWidgets())
     }
 
     @Test

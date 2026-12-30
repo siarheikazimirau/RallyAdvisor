@@ -20,8 +20,9 @@ import com.kazimirau.rallyadvisor.recce.RecceViewModel
 /**
  * The app shell: the mode selection, Recce, or Liaison. [backHandler] is the platform hook: while enabled it must call
  * `onBack` when the system Back action happens. A null [onCloseApp] hides the Close app button, and
- * [volumeKeysAvailable] false hides the two volume-key switches (iOS can do neither). [previousTrackAvailable] true shows
- * the switch for the "previous track" button (Android only).
+ * [volumeKeysAvailable] false hides the two volume-key switches (iOS can do neither), [osmandAvailable] true shows
+ * the "Integration with third-party services" group with the OsmAnd widget switch (Android only), and
+ * [previousTrackAvailable] true shows the switch for the "previous track" button (Android only).
  */
 @Composable
 fun AppRoot(
@@ -38,6 +39,7 @@ fun AppRoot(
     onRecceSettingsOpenChange: (Boolean) -> Unit = {},
     onLiaisonSettingsOpenChange: (Boolean) -> Unit = {},
     volumeKeysAvailable: Boolean = true,
+    osmandAvailable: Boolean = false,
     previousTrackAvailable: Boolean = false,
 ) {
     val screen by navigator.screen.collectAsState()
@@ -46,6 +48,7 @@ fun AppRoot(
     val volumeKeyResets by navigator.volumeKeyResets.collectAsState()
     val previousTrackResets by navigator.previousTrackResets.collectAsState()
     val useMiles by navigator.useMiles.collectAsState()
+    val osmandWidgets by navigator.osmandWidgets.collectAsState()
     val slotLayout by navigator.slotLayout.collectAsState()
     val slotStyles by navigator.slotStyles.collectAsState()
     val liaisonState by liaison.state.collectAsState()
@@ -94,6 +97,9 @@ fun AppRoot(
                         version = appVersion,
                         onBack = { liaisonSettingsOpen = false },
                         volumeKeysAvailable = volumeKeysAvailable,
+                        osmandWidgets = osmandWidgets,
+                        onOsmandWidgets = navigator::setOsmandWidgets,
+                        osmandAvailable = osmandAvailable,
                         previousTrackAvailable = previousTrackAvailable,
                     )
                 } else {

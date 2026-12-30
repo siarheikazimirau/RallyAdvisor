@@ -98,6 +98,10 @@
     <string name="liaison_previous_track_reset">Кнопка «Предыдущий трек» сбрасывает Одометр 1</string>
     <string name="liaison_previous_track_reset_hint">С гарнитуры или пульта, также поверх других приложений, с выключенным экраном и под музыку. После паузы кнопка управляет музыкой, пока та не заиграет снова.</string>
     <string name="liaison_use_miles">Показывать мили</string>
+    <string name="liaison_integrations_title">Интеграция со сторонними сервисами</string>
+    <string name="liaison_osmand_widget">Виджет OsmAnd</string>
+    <string name="liaison_osmand_widget_hint">Показывает оба одометра виджетами на карте OsmAnd, пока работает GPS.</string>
+    <string name="liaison_osmand_add_hint">Виджеты не появятся на карте сами. Добавьте их один раз в OsmAnd: Меню, Настройки экрана, Правая панель, затем добавьте «RallyAdvisor: Одометр 1» и «RallyAdvisor: Одометр 2».</string>
     <string name="liaison_version">Версия %1$s</string>
     <string name="liaison_back">Назад</string>
     <string name="liaison_digit_up">Цифра больше</string>

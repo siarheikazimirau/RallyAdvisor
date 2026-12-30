@@ -152,6 +152,30 @@ class AppNavigatorTest {
     }
 
     @Test
+    fun osmandWidgetsDefaultOff() {
+        assertFalse(navigator().osmandWidgets.value)
+    }
+
+    @Test
+    fun setOsmandWidgetsSavesAndPublishes() {
+        val n = navigator()
+        n.setOsmandWidgets(true)
+        assertTrue(n.osmandWidgets.value)
+        assertTrue(storage.osmandWidgets)
+        n.setOsmandWidgets(false)
+        assertFalse(n.osmandWidgets.value)
+        assertFalse(storage.osmandWidgets)
+    }
+
+    @Test
+    fun onLaunchRereadsOsmandWidgets() {
+        val n = navigator()
+        storage.osmandWidgets = true
+        n.onLaunch()
+        assertTrue(n.osmandWidgets.value)
+    }
+
+    @Test
     fun onLaunchRereadsBothSettings() {
         val n = navigator()
         storage.volumeKeyResets = false

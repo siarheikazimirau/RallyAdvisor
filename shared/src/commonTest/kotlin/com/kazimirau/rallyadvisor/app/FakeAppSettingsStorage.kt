@@ -10,6 +10,7 @@ class FakeAppSettingsStorage(
     var volumeKeyResets: Boolean = true,
     var previousTrackResets: Boolean = false,
     var useMiles: Boolean = false,
+    var osmandWidgets: Boolean = false,
     var slotLayout: SlotLayout = SlotLayout(),
     var slotStyles: SlotStyles = SlotStyles(),
 ) : AppSettingsStorage {
@@ -25,6 +26,8 @@ class FakeAppSettingsStorage(
     override fun savePreviousTrackResets(on: Boolean) { previousTrackResets = on }
     override fun loadUseMiles() = useMiles
     override fun saveUseMiles(on: Boolean) { useMiles = on }
+    override fun loadOsmandWidgets() = osmandWidgets
+    override fun saveOsmandWidgets(on: Boolean) { osmandWidgets = on }
     override fun loadSlotLayout() = slotLayout
     override fun saveSlotLayout(layout: SlotLayout) { slotLayout = layout }
     override fun loadSlotStyles() = slotStyles

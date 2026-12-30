@@ -2,6 +2,15 @@
 
 One version for Android and iOS. The version and build number live in `iosApp/Version.xcconfig`.
 
+## 0.7.0 (build 26) - 2026-12-29
+
+Android: the odometers on the OsmAnd map. No changes for iOS users.
+
+- **OsmAnd widgets (Android):** both odometers can be shown as widgets on the map of OsmAnd, OsmAnd+ or the nightly build, in km or miles; a tap on the ODO 1 widget resets Odometer 1. Thanks to @temichus (#9).
+- **Off by default:** turn on "OsmAnd widget" under "Integration with third-party services" in the Liaison settings. While it is off, RallyAdvisor does not contact OsmAnd. Allow RallyAdvisor once in OsmAnd's dialog, then add the widgets in OsmAnd: Menu, Configure screen, Right panel (#11).
+- **Licence:** the Android build now includes OsmAnd API files under GPL 3.0 (see `third_party/osmand-api/`).
+- **Tested:** the switch and widgets on an Android 15 emulator with OsmAnd 5.5.4. OsmAnd+ and the nightly build were not tried.
+
 ## 0.6.3 (build 25) - 2026-12-17
 
 Accessibility and polish; no new features.

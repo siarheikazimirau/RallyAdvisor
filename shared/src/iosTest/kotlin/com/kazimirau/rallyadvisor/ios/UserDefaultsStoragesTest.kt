@@ -38,6 +38,7 @@ class UserDefaultsStoragesTest {
         assertTrue(s.loadVolumeKeyResets())
         assertFalse(s.loadPreviousTrackResets())
         assertFalse(s.loadUseMiles())
+        assertFalse(s.loadOsmandWidgets())
         assertEquals(SlotLayout(), s.loadSlotLayout())
         assertEquals(SlotStyles(), s.loadSlotStyles())
     }
@@ -53,6 +54,7 @@ class UserDefaultsStoragesTest {
             saveVolumeKeyResets(false)
             savePreviousTrackResets(true)
             saveUseMiles(true)
+            saveOsmandWidgets(true)
             saveSlotLayout(layout)
             saveSlotStyles(styles)
         }
@@ -63,6 +65,7 @@ class UserDefaultsStoragesTest {
         assertFalse(s.loadVolumeKeyResets())
         assertTrue(s.loadPreviousTrackResets())
         assertTrue(s.loadUseMiles())
+        assertTrue(s.loadOsmandWidgets())
         assertEquals(layout, s.loadSlotLayout())
         assertEquals(styles, s.loadSlotStyles())
     }

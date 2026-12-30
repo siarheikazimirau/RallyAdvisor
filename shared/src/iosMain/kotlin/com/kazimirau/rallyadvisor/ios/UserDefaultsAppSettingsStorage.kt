@@ -34,6 +34,10 @@ class UserDefaultsAppSettingsStorage(prefsName: String = DEFAULT_PREFS_NAME) : A
 
     override fun saveUseMiles(on: Boolean) = prefs.putBoolean(KEY_USE_MILES, on)
 
+    override fun loadOsmandWidgets(): Boolean = prefs.getBoolean(KEY_OSMAND_WIDGETS) ?: false
+
+    override fun saveOsmandWidgets(on: Boolean) = prefs.putBoolean(KEY_OSMAND_WIDGETS, on)
+
     override fun loadSlotLayout(): SlotLayout = SlotLayout.decode(prefs.getString(KEY_SLOTS))
 
     override fun saveSlotLayout(layout: SlotLayout) = prefs.putString(KEY_SLOTS, layout.encode())
@@ -50,6 +54,7 @@ class UserDefaultsAppSettingsStorage(prefsName: String = DEFAULT_PREFS_NAME) : A
         private const val KEY_VOLUME_RESETS = "volume_key_resets"
         private const val KEY_PREVIOUS_TRACK_RESETS = "previous_track_resets"
         private const val KEY_USE_MILES = "use_miles"
+        private const val KEY_OSMAND_WIDGETS = "osmand_widgets"
         private const val KEY_SLOTS = "liaison_slots"
         private const val KEY_COLORS = "liaison_slot_colors"
     }

@@ -97,6 +97,26 @@ Both layouts are built for a quick glance from the seats.
 </tr>
 </table>
 
+## Integration with third-party applications
+
+<table>
+<tr>
+<td width="50%" valign="middle">
+
+### Odometers on the OsmAnd map (Android)
+
+Navigating with OsmAnd? Both odometers show up as widgets on its map, so the trip meters stay in sight without switching apps.
+
+Tap the **ODO 1** widget to reset Odometer 1, as in the app.
+
+Turn on **OsmAnd widget** under *Integration with third-party services* in the Liaison settings (it is off by default). Allow RallyAdvisor once in OsmAnd's dialog, then add both RallyAdvisor widgets in OsmAnd: **Menu**, **Configure screen**, **Right panel**.
+</td>
+<td width="50%" align="center">
+  <img src="docs/assets/readme-features/osmand-widget.webp" alt="Odometers as widgets on the OsmAnd map; a tap resets Odometer 1" width="280" />
+</td>
+</tr>
+</table>
+
 ## Layout
 
 | Folder | What is in it |
@@ -104,7 +124,7 @@ Both layouts are built for a quick glance from the seats.
 | `shared/` | Kotlin Multiplatform module: logic and Compose UI in `commonMain` (`app/`, `liaison/`, `recce/`), English and Russian strings and fonts in `composeResources`, unit tests, iOS targets |
 | `androidApp/` | Android host: `MainActivity`, sensors, storage, location service, resources, instrumented tests |
 | `iosApp/` | iOS host: Swift entry point, assets, `project.yml` (the Xcode project is generated from it) |
-| `third_party/` | Licences of the bundled font (Roboto Condensed, SIL OFL 1.1) and of the Lucide icons (ISC) |
+| `third_party/` | Licences of the parts that are not RallyAdvisor's own: the bundled font (Roboto Condensed, SIL OFL 1.1), the Lucide icons (ISC) and the OsmAnd API files in the Android app (GPL 3.0), with a note on where those files come from |
 
 Platform-free logic lives in `shared/commonMain`; Android-only code (sensors, SharedPreferences, services) lives in `androidApp`.
 
@@ -122,7 +142,7 @@ Needs JDK 17 and the Android SDK (`sdk.dir` in `local.properties`, which is git-
 
 Instrumented tests (`:androidApp:connectedDebugAndroidTest`) change the app's saved settings. Run them on an emulator, not on a phone you use.
 
-Android: `minSdk` 24, `targetSdk` 36. Release signing reads the keystore path and password from the environment variables `RALLY_KEYSTORE_FILE` and `RALLY_KEYSTORE_PASSWORD`; without them the release build is left unsigned. No key is stored in this repository.
+Android: `minSdk` 24, `targetSdk` 36.
 
 iOS: needs macOS, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen). Create `iosApp/local.xcconfig` containing `DEVELOPMENT_TEAM = <your team id>` (it is included by `iosApp/Version.xcconfig`, which holds the app version for both platforms), run `xcodegen` inside `iosApp/`, then open the generated project. The first build runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode`. The minimum iOS version is 16.0.
 
@@ -133,5 +153,7 @@ Copyright (C) 2026 Siarhei Kazimirau.
 RallyAdvisor is free software under the **GNU Affero General Public License, version 3** (see [LICENSE](LICENSE)). You may use, study, change and share it under those terms; if you distribute a modified version, or let users interact with one over a network, you must offer them its source under the same licence.
 
 The Roboto Condensed font in `shared/src/commonMain/composeResources/font/` is licensed separately under the SIL Open Font License 1.1 (see [third_party/roboto-condensed/OFL.txt](third_party/roboto-condensed/OFL.txt)).
+
+The OsmAnd API files in `androidApp/src/main/java/net/osmand/` and `androidApp/src/main/aidl/net/osmand/` are copyright OsmAnd BV and licensed separately under the GNU General Public License, version 3 (see [third_party/osmand-api/GPL-3.0.txt](third_party/osmand-api/GPL-3.0.txt)). They are part of the Android build only; [third_party/osmand-api/README.md](third_party/osmand-api/README.md) says where they come from.
 
 Privacy policy: <https://siarheikazimirau.github.io/rallyadvisor-privacy/>

@@ -11,6 +11,7 @@ import com.kazimirau.rallyadvisor.liaison.EditorTarget
 import com.kazimirau.rallyadvisor.liaison.GpsFix
 import com.kazimirau.rallyadvisor.liaison.LiaisonModel
 import com.kazimirau.rallyadvisor.liaison.LiaisonScreen
+import com.kazimirau.rallyadvisor.liaison.LiaisonSettingsScreen
 import com.kazimirau.rallyadvisor.liaison.LiaisonSnapshot
 import com.kazimirau.rallyadvisor.liaison.LiaisonStorage
 import com.kazimirau.rallyadvisor.liaison.WallClock
@@ -105,6 +106,41 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
     fun liaisonPortraitRussian() = shoot("liaison-portrait-ru") { Liaison() }
+
+    /** Liaison settings on Android: the "Integration with third-party services" group with the OsmAnd widget switch (off). */
+    @Composable
+    private fun LiaisonSettings(osmandOn: Boolean = false) = LiaisonSettingsScreen(
+        keepScreenOn = true,
+        onKeepScreenOn = {},
+        volumeKeyResets = true,
+        onVolumeKeyResets = {},
+        previousTrackResets = false,
+        onPreviousTrackResets = {},
+        useMiles = false,
+        onUseMiles = {},
+        version = "1.0",
+        onBack = {},
+        osmandWidgets = osmandOn,
+        onOsmandWidgets = {},
+        osmandAvailable = true,
+    )
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettings() = shoot("liaison-settings") { LiaisonSettings() }
+
+    @Test
+    @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettingsRussian() = shoot("liaison-settings-ru") { LiaisonSettings() }
+
+    /** With the OsmAnd switch on, the hint how to add the widgets in OsmAnd appears under it. */
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettingsOsmandOn() = shoot("liaison-settings-osmand-on") { LiaisonSettings(osmandOn = true) }
+
+    @Test
+    @Config(qualifiers = "ru-w411dp-h891dp-port-xxhdpi")
+    fun liaisonSettingsOsmandOnRussian() = shoot("liaison-settings-osmand-on-ru") { LiaisonSettings(osmandOn = true) }
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
