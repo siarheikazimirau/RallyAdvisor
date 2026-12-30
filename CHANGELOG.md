@@ -2,6 +2,16 @@
 
 One version for Android and iOS. The version and build number live in `iosApp/Version.xcconfig`.
 
+## 0.7.1 (build 27) - 2026-12-30
+
+Android: the "previous track" button of a headset resets Odometer 1. No changes for iOS users.
+
+- **"Previous track" resets Odometer 1 (Android):** while GPS tracking runs, "previous track" on a Bluetooth headset or a handlebar remote resets Odometer 1, the same as a tap on its card, also with another app in front, the screen off or music playing. Next, play and pause go on to the music app; volume and call buttons are not touched. Thanks to @temichus (#10).
+- **Off by default:** turn on **“Previous track” button resets Odometer 1** in the Liaison settings. Stop GPS or turning the switch off gives the button back at once. No new permissions.
+- **Known limitations:** after a pause from the headset, "previous track" controls the music app until the music plays again; after a pause on the phone's screen, "play" on the headset does not start the music; on Android 7 a music app that starts after GPS keeps the buttons.
+- **Settings screen:** switch labels keep a 12 dp gap to the switch, so long labels wrap instead of touching it.
+- **Tested:** by the contributor on a Pixel 7 (Android 17) with a Cardo headset and Spotify. Other headsets, remotes and music apps were not tried.
+
 ## 0.7.0 (build 26) - 2026-12-29
 
 Android: the odometers on the OsmAnd map. No changes for iOS users.
